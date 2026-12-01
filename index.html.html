@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITIL® 4 CDS — Banco Completo (80 Questões Oficiais + Áudios)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    audio {
+      height: 38px;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
+          CDS
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            ITIL® 4 Create, Deliver &amp; Support
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+            80 Questões Oficiais AXELOS (Simulados 1 &amp; 2) + Revisão em Áudio
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Botão Biblioteca de Áudios -->
+        <button
+          id="open-audio-lib-btn"
+          onclick="openAudioLibraryModal()"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:text-indigo-300 dark:hover:bg-indigo-900/70 border border-indigo-200/80 dark:border-indigo-800/70 transition"
+          title="Gerenciar faixas de áudio do NotebookLM"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+          <span class="hidden sm:inline">Áudios</span>
+          <span id="audio-count-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-600 text-white">0/7</span>
+        </button>
+
+        <!-- Toggle Tema Claro/Escuro -->
+        <button
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
+          aria-label="Alternar tema"
+          title="Alternar tema claro/escuro"
+        >
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-28">
+
+    <!-- ==================== VIEW 1: HOME / CONFIGURAÇÃO ==================== -->
+    <section id="view-home" class="space-y-6">
+
+      <!-- Banner Retomar Sessão Ativa -->
+      <div id="resume-session-banner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/70 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-amber-900 dark:text-amber-200">Simulado em andamento encontrado</h2>
+            <p id="resume-session-desc" class="text-xs text-amber-800/80 dark:text-amber-300/80 mt-0.5">
+              Você parou na questão X de Y. Deseja continuar de onde parou?
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button onclick="discardSavedSession()" class="px-3 py-2 rounded-xl text-xs font-medium text-amber-800 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-900/50 transition">
+            Descartar
+          </button>
+          <button onclick="resumeSavedSession()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition">
+            Continuar Sessão
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards de Progresso Geral -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Banco Oficial</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-total-bank" class="text-2xl font-extrabold text-slate-900 dark:text-white">80</span>
+            <span class="text-xs text-slate-400">questões</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Já Respondidas</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-answered" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+            <span id="stat-remaining" class="text-xs text-slate-400">(80 inéditas)</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Taxa de Acerto</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-accuracy" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">—</span>
+            <span class="text-xs text-slate-400">meta: 70%</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Erros para Revisar</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-missed" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</span>
+            <span class="text-xs text-slate-400">mapeados</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel Principal de Configuração do Treino -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Configurar Nova Sessão de Estudo</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              O sorteio prioriza automaticamente questões ainda não respondidas sem repetir entre sessões.
+            </p>
+          </div>
+          <button
+            onclick="openResetModal()"
+            class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-rose-200/70 dark:border-rose-900/60 transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Zerar Histórico
+          </button>
+        </div>
+
+        <!-- Filtro de Fonte / Simulado -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            1. Selecione o Banco de Questões
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="source-selector">
+            <button type="button" data-source="ALL" onclick="selectSource('ALL')" class="source-btn text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 transition">
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Todos os Simulados</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">80 questões oficiais (Simulado 1 + 2)</div>
+              <div id="badge-unseen-ALL" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 mt-1">80 inéditas</div>
+            </button>
+            <button type="button" data-source="SIM1" onclick="selectSource('SIM1')" class="source-btn text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Simulado 1 — Oficial Axelos</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sample Paper 1 (40 questões)</div>
+              <div id="badge-unseen-SIM1" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 mt-1">40 inéditas</div>
+            </button>
+            <button type="button" data-source="SIM2" onclick="selectSource('SIM2')" class="source-btn text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              <div class="font-bold text-sm text-slate-900 dark:text-white">Simulado 2 — Oficial Axelos</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sample Paper 2 (40 questões)</div>
+              <div id="badge-unseen-SIM2" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 mt-1">40 inéditas</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtro de Quantidade -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            2. Quantidade de Questões nesta Rodada
+          </label>
+          <div class="flex flex-wrap gap-2.5" id="count-selector">
+            <button type="button" data-count="10" onclick="selectCount(10)" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 transition">
+              10 Questões (Rápido)
+            </button>
+            <button type="button" data-count="20" onclick="selectCount(20)" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              20 Questões (Meio Exame)
+            </button>
+            <button type="button" data-count="40" onclick="selectCount(40)" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              40 Questões (Exame Oficial - 90 min)
+            </button>
+            <button type="button" data-count="UNSEEN" onclick="selectCount('UNSEEN')" class="count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+              Todas Não Respondidas
+            </button>
+          </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <button
+            onclick="startQuiz(false)"
+            class="flex-1 py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Iniciar Simulado
+          </button>
+
+          <button
+            id="btn-retry-missed"
+            onclick="startQuiz(true)"
+            class="py-3.5 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 font-bold text-sm transition flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Refazer Apenas Erros (<span id="btn-missed-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Card Informativo sobre o Mapa de Áudios -->
+      <div class="rounded-2xl bg-gradient-to-r from-slate-900 to-indigo-950 dark:from-slate-900 dark:to-indigo-950/90 text-white p-5 sm:p-6 shadow-md border border-indigo-800/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Estudo Integrado com Áudio (NotebookLM)
+          </div>
+          <h3 class="text-base sm:text-lg font-bold">Todas as 80 Questões Estão Mapeadas nas 7 Faixas</h3>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+            Anexe seus arquivos <code class="text-indigo-300 font-mono">.mp3</code> ou <code class="text-indigo-300 font-mono">.wav</code> uma única vez. Ao errar ou revisar qualquer questão dos Simulados 1 ou 2, o player embutido abre diretamente a faixa correspondente ao capítulo do livro.
+          </p>
+        </div>
+        <button
+          onclick="openAudioLibraryModal()"
+          class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 font-bold text-xs sm:text-sm shadow transition"
+        >
+          Gerenciar 7 Faixas de Áudio
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: EXECUÇÃO DO SIMULADO ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Barra Superior de Progresso & Cronômetro -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress-label" class="font-bold text-slate-900 dark:text-white">Questão 1 de 10</span>
+            <span id="quiz-source-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+              Simulado 1 — Questão 1
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-timer-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              00:00
+            </span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Acertos: <span id="quiz-live-correct">0</span></span>
+            <span class="text-rose-600 dark:text-rose-400 font-semibold">Erros: <span id="quiz-live-wrong">0</span></span>
+            <button onclick="exitQuizToHome()" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline">
+              Pausar e Sair
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Cartão da Questão -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div id="question-stem" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">
+          <!-- Enunciado inserido via JS -->
+        </div>
+
+        <!-- Alternativas -->
+        <div id="options-container" class="space-y-3">
+          <!-- Botões de opções inseridos via JS -->
+        </div>
+
+        <!-- Botão Confirmar Resposta -->
+        <div id="confirm-bar" class="pt-2 flex justify-end">
+          <button
+            id="btn-confirm-answer"
+            onclick="submitAnswer()"
+            disabled
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 text-white font-bold text-sm transition shadow-sm"
+          >
+            Confirmar Resposta
+          </button>
+        </div>
+
+        <!-- Painel de Feedback Imediato + Justificativa + Player de Áudio Contextual -->
+        <div id="feedback-panel" class="hidden space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <!-- Banner Acerto ou Erro -->
+          <div id="feedback-status-box" class="p-4 rounded-xl flex items-start gap-3">
+            <div id="feedback-icon" class="mt-0.5 shrink-0"></div>
+            <div class="space-y-1">
+              <h3 id="feedback-title" class="font-bold text-sm sm:text-base"></h3>
+              <p id="feedback-rationale" class="text-xs sm:text-sm leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
+
+          <!-- Metadados de Estudo (Programa + Capítulo do Livro) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
+              <span class="font-semibold text-slate-500 dark:text-slate-400 block">Referência do Programa (Syllabus)</span>
+              <span id="feedback-syllabus" class="font-bold text-slate-800 dark:text-slate-200 mt-0.5 block"></span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
+              <span class="font-semibold text-slate-500 dark:text-slate-400 block">Onde Estudar no Documento Oficial</span>
+              <span id="feedback-book-ref" class="font-bold text-slate-800 dark:text-slate-200 mt-0.5 block"></span>
+            </div>
+          </div>
+
+          <!-- ==================== PLAYER DE ÁUDIO CONTEXTUAL EMBUTIDO ==================== -->
+          <div id="inline-audio-card" class="rounded-2xl p-4 sm:p-5 border-2 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="inline-audio-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide">
+                    Revisão em Áudio Recomendada
+                  </span>
+                  <span id="inline-audio-file-status" class="text-[11px] font-medium"></span>
+                </div>
+                <h4 id="inline-audio-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  Faixa 01 — Organizações, Pessoas e Cultura
+                </h4>
+                <p id="inline-audio-chapters" class="text-xs text-slate-600 dark:text-slate-300">
+                  Cap. 2 — Estruturas, Colaboração, Cultura de Não Culpar...
+                </p>
+              </div>
+
+              <!-- Botão rápido caso o arquivo ainda não tenha sido carregado -->
+              <div id="inline-audio-upload-prompt" class="hidden shrink-0">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  Anexar MP3/WAV desta Faixa
+                  <input type="file" accept="audio/*" class="hidden" onchange="handleQuickInlineUpload(event)" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Controles do Player Embutido -->
+            <div id="inline-audio-player-wrapper" class="mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 space-y-2.5">
+              <audio id="inline-audio-element" controls preload="metadata" class="w-full"></audio>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="skipInlineAudio(-15)" class="px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-slate-700 dark:text-slate-200 transition">
+                    -15s
+                  </button>
+                  <button type="button" onclick="skipInlineAudio(15)" class="px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-slate-700 dark:text-slate-200 transition">
+                    +15s
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-slate-500 dark:text-slate-400">Velocidade:</span>
+                  <button type="button" onclick="setInlinePlaybackRate(1.0)" class="speed-btn-inline px-2 py-1 rounded-lg bg-indigo-600 text-white font-bold">1.0x</button>
+                  <button type="button" onclick="setInlinePlaybackRate(1.25)" class="speed-btn-inline px-2 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">1.25x</button>
+                  <button type="button" onclick="setInlinePlaybackRate(1.5)" class="speed-btn-inline px-2 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold">1.5x</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botão Próxima Questão -->
+          <div class="pt-2 flex justify-end">
+            <button
+              id="btn-next-question"
+              onclick="nextQuestion()"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>Próxima Questão</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RELATÓRIO FINAL & ANÁLISE DE LACUNAS ==================== -->
+    <section id="view-results" class="hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-4">
+        <div id="result-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+          Resultado da Sessão
+        </div>
+        <h2 id="result-headline" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Você acertou X de Y questões!
+        </h2>
+        <p id="result-subtext" class="text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+          A pontuação mínima oficial de aprovação no exame ITIL 4 CDS é de 70% (28 de 40 questões).
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Aproveitamento</div>
+            <div id="result-percent" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40">
+            <div class="text-xs text-emerald-700 dark:text-emerald-400">Acertos</div>
+            <div id="result-correct" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40">
+            <div class="text-xs text-rose-700 dark:text-rose-400">Erros</div>
+            <div id="result-wrong" class="text-xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap justify-center gap-3">
+          <button onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-sm hover:opacity-90 transition">
+            Voltar ao Início
+          </button>
+          <button id="btn-results-retry-errors" onclick="retrySessionErrors()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">
+            Refazer Erros desta Sessão
+          </button>
+        </div>
+      </div>
+
+      <!-- Plano de Revisão em Áudio por Lacunas -->
+      <div id="gap-analysis-section" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Plano de Revisão em Áudio por Lacunas</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Faixas de áudio correspondentes aos temas em que você errou nesta sessão. Clique para ouvir agora no player fixo.
+          </p>
+        </div>
+        <div id="gap-tracks-list" class="space-y-3">
+          <!-- Cards das faixas recomendadas inseridos via JS -->
+        </div>
+      </div>
+
+      <!-- Revisão Detalhada das Questões Erradas -->
+      <div id="missed-questions-review" class="space-y-4">
+        <!-- Lista detalhada inserida via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MINI-PLAYER PERSISTENTE (RODAPÉ) ==================== -->
+  <div id="persistent-mini-player" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-800 shadow-2xl">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 w-full sm:w-auto min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div id="mini-player-title" class="text-xs sm:text-sm font-bold truncate">Faixa 01 — Organizações...</div>
+          <div id="mini-player-subtitle" class="text-[11px] text-slate-400 truncate">Cap. 2 — Revisão ITIL 4 CDS</div>
+        </div>
+        <button onclick="closeMiniPlayer()" class="sm:hidden p-1.5 text-slate-400 hover:text-white" title="Fechar player">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 w-full sm:w-auto flex-1 max-w-xl">
+        <audio id="global-audio-element" controls class="w-full h-9"></audio>
+        <button onclick="cycleGlobalSpeed()" id="global-speed-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold shrink-0">
+          1.0x
+        </button>
+        <button onclick="closeMiniPlayer()" class="hidden sm:block p-1.5 text-slate-400 hover:text-white" title="Fechar player">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BIBLIOTECA DE ÁUDIOS (NOTEBOOKLM) ==================== -->
+  <div id="modal-audio-library" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Biblioteca de Áudios de Estudo (7 Faixas)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Anexe seus arquivos <code class="font-mono">.mp3</code> / <code class="font-mono">.wav</code> gerados no NotebookLM. Eles ficam salvos no navegador (IndexedDB) para acesso instantâneo nas questões.
+          </p>
+        </div>
+        <button onclick="closeAudioLibraryModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="audio-library-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+        <!-- Lista das 7 faixas gerada via JS -->
+      </div>
+
+      <div class="p-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <span>Dica: Se preferir, coloque os arquivos na pasta <code class="font-mono text-indigo-600 dark:text-indigo-400">./audios/</code> ao lado do HTML.</span>
+        <button onclick="closeAudioLibraryModal()" class="w-full sm:w-auto px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+          Concluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE RESET GRANULAR DE HISTÓRICO ==================== -->
+  <div id="modal-reset-history" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Zerar Histórico de Questões</h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        Escolha qual histórico deseja limpar para refazer as questões do zero (seus áudios carregados na Biblioteca permanecerão intactos):
+      </p>
+      <div class="space-y-2 pt-1">
+        <button onclick="executeHistoryReset('ALL')" class="w-full text-left p-3 rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition">
+          <div class="text-xs font-bold text-rose-700 dark:text-rose-300">Zerar Tudo (80 Questões)</div>
+          <div class="text-[11px] text-rose-600/80 dark:text-rose-400/80">Limpa o progresso do Simulado 1, Simulado 2 e lista de erros</div>
+        </button>
+        <button onclick="executeHistoryReset('SIM1')" class="w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+          <div class="text-xs font-bold text-slate-900 dark:text-white">Zerar Apenas Simulado 1 (40 Questões)</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Mantém o histórico do Simulado 2 preservado</div>
+        </button>
+        <button onclick="executeHistoryReset('SIM2')" class="w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+          <div class="text-xs font-bold text-slate-900 dark:text-white">Zerar Apenas Simulado 2 (40 Questões)</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Mantém o histórico do Simulado 1 preservado</div>
+        </button>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE INFORMAÇÃO ==================== -->
+  <div id="modal-dialog" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 id="modal-dialog-title" class="text-lg font-bold text-slate-900 dark:text-white">Aviso</h3>
+      <p id="modal-dialog-msg" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeDialogModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. REGISTRO DAS 7 FAIXAS DE ÁUDIO (MAPEAMENTO NOTEBOOKLM -> LIVRO & SYLLABUS)
+    // =========================================================================
+    const AUDIO_TRACKS = {
+      FAIXA_01: {
+        id: 'FAIXA_01',
+        shortTitle: 'Faixa 01 — Organizações, Pessoas e Cultura',
+        fileName: 'faixa_01_organizacoes_cultura.mp3',
+        chapters: 'Cap. 2 (2.1 a 2.3) — Estruturas, Colaboração vs. Cooperação, Cultura de Não Culpar, Perfis T-Shaped e Pesquisas',
+        syllabusRefs: ['1.1.a', '1.1.b', '1.1.c', '1.1.d', '1.1.f', '1.1.g', '1.3.a', '1.3.b', '1.3.c', '1.3.d', '1.4.d']
+      },
+      FAIXA_02: {
+        id: 'FAIXA_02',
+        shortTitle: 'Faixa 02 — Informação e Tecnologia (CI/CD, RPA, ML)',
+        fileName: 'faixa_02_informacao_tecnologia.mp3',
+        chapters: 'Cap. 3 (3.1 a 3.9) — Modelo de Informação, Análise Avançada, RPA, Machine Learning, CI/CD e Suítes de Ferramentas',
+        syllabusRefs: ['1.4.a', '1.4.c', '1.4.e', '1.4.f', '1.4.g', '1.4.h', '2.2.c']
+      },
+      FAIXA_03: {
+        id: 'FAIXA_03',
+        shortTitle: 'Faixa 03 — Fluxos de Valor: Criação de Novos Serviços',
+        fileName: 'faixa_03_fluxos_criacao.mp3',
+        chapters: 'Cap. 4 (4.1 e 4.2.1–4.2.2) — Fluxos Ponta a Ponta, Fora para Dentro, Equipes Externas e Ágil vs. Cascata',
+        syllabusRefs: ['2.1', '2.3']
+      },
+      FAIXA_04: {
+        id: 'FAIXA_04',
+        shortTitle: 'Faixa 04 — Fluxos de Valor: Restauração e Percepção de Valor',
+        fileName: 'faixa_04_fluxos_restauracao.mp3',
+        chapters: 'Cap. 4 (4.2.2–4.2.3) — Fontes de Demanda na Restauração e Percepção de Valor (Usuário vs. Central vs. TI)',
+        syllabusRefs: ['2.3', '2.4.b']
+      },
+      FAIXA_05: {
+        id: 'FAIXA_05',
+        shortTitle: 'Faixa 05 — Gestão de Filas, Triagem, Swarming e Shift-Left',
+        fileName: 'faixa_05_filas_swarming_shiftleft.mp3',
+        chapters: 'Cap. 5 (5.1.1 a 5.1.5) — Tíquetes, Priorização Dinâmica, Triagem, Enxameação (Swarming) e Shift-Left',
+        syllabusRefs: ['1.2', '3.1.a', '3.1.b']
+      },
+      FAIXA_06: {
+        id: 'FAIXA_06',
+        shortTitle: 'Faixa 06 — Modelos de Fornecimento, Build vs. Buy e SIAM',
+        fileName: 'faixa_06_fornecimento_siam.mp3',
+        chapters: 'Cap. 5 (5.2.1 a 5.2.4) — Construir vs. Comprar, Insourcing, On/Near/Offshoring, MoSCoW e SIAM',
+        syllabusRefs: ['3.2.a', '3.2.b', '3.2.c']
+      },
+      FAIXA_07: {
+        id: 'FAIXA_07',
+        shortTitle: 'Faixa 07 — Práticas Associadas ao CDS (Guias de Prática)',
+        fileName: 'faixa_07_praticas_associadas.mp3',
+        chapters: 'Guias de Prática — Liberação, Implantação, Mudança, Teste, Problema, Central de Serviço, Conhecimento e SLM',
+        syllabusRefs: ['2.2.a', '2.2.b', '2.2.c', '2.2.d', '2.2.e', '2.2.f', '2.4.a', '2.4.b', '2.4.c', '2.4.d', '2.4.e']
+      }
+    };
+
+    // =========================================================================
+    // 2. BANCO COMPLETO DE 80 QUESTÕES OFICIAIS AXELOS (SIMULADO 1 + SIMULADO 2)
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      // ==================== SIMULADO 1 (SAMPLE PAPER 1 - 40 QUESTÕES) ====================
+      {
+        id: 'SIM1_Q1',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 1',
+        trackId: 'FAIXA_03',
+        syllabus: '2.3 — Fluxos de Valor',
+        bookRef: 'Livro CDS: Seção 4.1.2 (Fluxos de Valor e Equipes Externas)',
+        stem: 'Qual das opções a seguir sobre fluxos de valor está CORRETA?',
+        options: [
+          'Os fluxos de valor devem ser mapeados para todas as equipes internas, mas não devem incluir fornecedores externos.',
+          'Cada fluxo de valor deve envolver todas as atividades da cadeia de valor de serviço da ITIL.',
+          'Os fornecedores externos podem gerenciar suas etapas de um fluxo de valor como seu próprio fluxo de valor.',
+          'Um fluxo de valor termina quando um novo produto ou serviço é implantado no ambiente de produção.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Os fornecedores externos frequentemente participam de um fluxo de valor e podem gerenciar sua própria parte como um fluxo de valor interno deles, integrado ao fluxo maior da organização (Ref. 4.1.2). A está incorreta porque fornecedores externos devem ser incluídos; B está incorreta porque nem todo fluxo usa todas as 6 atividades da CVS; D está incorreta porque o fluxo termina apenas quando o valor é criado/restaurado em uso.'
+      },
+      {
+        id: 'SIM1_Q2',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 2',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.b — Cultura Organizacional e Colaboração',
+        bookRef: 'Livro CDS: Seção 2.3.5 (Cooperação e Colaboração)',
+        stem: 'Qual das opções a seguir é o MELHOR exemplo de colaboração de equipe?',
+        options: [
+          'Uma equipe de desenvolvimento entrega código novo para a equipe de operações implantar.',
+          'Uma equipe de suporte pede ajuda a um especialista técnico para resolver um incidente.',
+          'Duas equipes trabalham juntas para atingir uma meta compartilhada de reduzir o tempo de entrega de serviços.',
+          'Um gerente compartilha informações sobre o desempenho de sua equipe com outro gerente.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. A colaboração baseia-se em metas compartilhadas, responsabilidade mútua e alto nível de confiança entre equipes trabalhando juntas para um objetivo comum (Ref. 2.3.5). As demais opções descrevem transferências de trabalho (handoffs) ou mera cooperação individual.'
+      },
+      {
+        id: 'SIM1_Q3',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 3',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.c — Gerenciamento de Problema',
+        bookRef: 'Livro CDS: Seção 3.2.1 (Tabela 3.1) / Guia de Gerenciamento de Problema',
+        stem: 'Qual das opções a seguir é uma atividade de identificação REATIVA de problemas?',
+        options: [
+          'Analisar tendências de registros históricos de incidentes para detectar padrões.',
+          'Revisar informações de erro fornecidas por um vendedor de software.',
+          'Realizar uma análise de risco antes de lançar um novo serviço em produção.',
+          'Investigar um incidente grave que causou a interrupção de um serviço crítico de negócio.'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. A identificação reativa de problemas ocorre em resposta a um ou mais incidentes que já aconteceram (como um incidente grave ou incidentes recorrentes). Análise de tendências históricas e alertas de vendedores são exemplos de identificação proativa (Ref. 3.2.1).'
+      },
+      {
+        id: 'SIM1_Q4',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 4',
+        trackId: 'FAIXA_04',
+        syllabus: '2.3 — Fluxos de Valor (Restauração de Serviço)',
+        bookRef: 'Livro CDS: Seção 4.1.1 (Fluxos de Valor)',
+        stem: 'Uma organização está enfrentando atrasos significativos na resolução de incidentes devido à falta de clareza sobre os caminhos de escalada entre as equipes de suporte. O que a organização deve fazer para melhorar essa situação?',
+        options: [
+          'Implementar uma nova ferramenta de gerenciamento de serviços de TI.',
+          'Contratar mais agentes para a central de serviço de primeira linha.',
+          'Mapear o fluxo de valor de restauração de serviço para identificar gargalos e esclarecer responsabilidades.',
+          'Aumentar os tempos de resposta acordados nos acordos de nível de serviço (SLAs).'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Mapear o fluxo de valor de ponta a ponta permite visualizar as etapas, interações entre equipes, transferências e gargalos, esclarecendo responsabilidades e eliminando atrasos na restauração (Ref. 4.1.1).'
+      },
+      {
+        id: 'SIM1_Q5',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 5',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.c — Integração e Gerenciamento de Serviços (SIAM)',
+        bookRef: 'Livro CDS: Seção 5.2.4 (SIAM)',
+        stem: 'Uma organização terceirizou vários componentes de seus serviços de TI para diferentes fornecedores externos e agora enfrenta dificuldades para coordenar a entrega ponta a ponta. Qual abordagem resolveria MELHOR esse problema?',
+        options: [
+          'Internalização (Insourcing)',
+          'Integração e gerenciamento de serviço (SIAM)',
+          'Automação robótica de processos (RPA)',
+          'Desenvolvimento ágil em escala'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. O SIAM (Service Integration and Management) estabelece uma camada integradora única responsável por coordenar e gerenciar múltiplos fornecedores internos e externos ao longo do fluxo de valor (Ref. 5.2.4).'
+      },
+      {
+        id: 'SIM1_Q6',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 6',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.f — Habilitação de Mudança',
+        bookRef: 'Guia de Prática: Habilitação de Mudança (Seção 2.2.1)',
+        stem: 'O número de mudanças que não deram certo aumentou recentemente em uma organização porque as partes interessadas relevantes não foram consultadas durante a avaliação. O que a organização deve fazer para corrigir isso?',
+        options: [
+          'Exigir que todas as mudanças sejam aprovadas pelo diretor de TI.',
+          'Definir claramente os papéis e responsabilidades das partes interessadas para cada tipo de mudança.',
+          'Suspender todas as mudanças normais até que um novo sistema de ITSM seja comprado.',
+          'Converter todas as mudanças normais em mudanças emergenciais para agilizar a revisão.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. A prática de Habilitação de Mudança exige que os papéis de avaliação e autorização das partes interessadas sejam claramente definidos de acordo com o tipo e o risco da mudança (Ref. 2.2.1 Guia Habilitação de Mudança).'
+      },
+      {
+        id: 'SIM1_Q7',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 7',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.b — Priorização do Trabalho',
+        bookRef: 'Livro CDS: Seção 5.1.3 (Priorização do Trabalho)',
+        stem: 'Uma equipe de suporte prioriza incidentes estritamente com base na ordem de urgência e impacto inicial, mas os usuários reclamam que incidentes de baixa prioridade nunca são resolvidos. Qual é a MELHOR solução para esse problema?',
+        options: [
+          'Parar de registrar incidentes de baixa prioridade na ferramenta.',
+          'Atender os incidentes estritamente na ordem de chegada (FIFO).',
+          'Transferir todos os incidentes de baixa prioridade para desenvolvedores seniores.',
+          'Revisar periodicamente a priorização dos itens na fila considerando o tempo decorrido e a mudança de impacto.'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. A priorização deve ser dinâmica: à medida que o tempo passa, o impacto de um item de baixa prioridade aumenta (ex: prazos vencendo), exigindo reavaliação periódica da fila para evitar que fiquem parados indefinidamente (Ref. 5.1.3).'
+      },
+      {
+        id: 'SIM1_Q8',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 8',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.a — Gerenciamento do Trabalho como Tíquetes',
+        bookRef: 'Livro CDS: Seção 5.1.1 (Gerenciamento de Filas e Tíquetes)',
+        stem: 'Uma equipe de desenvolvimento ágil é constantemente interrompida por chamadas diretas de usuários e gerentes pedindo correções urgentes de incidentes, prejudicando suas entregas planejadas. O que a equipe deve fazer?',
+        options: [
+          'Gerenciar todo o trabalho recebido como tíquetes priorizados em uma fila controlada para proteger o fluxo da equipe.',
+          'Bloquear todos os canais de comunicação com os usuários durante as sprints.',
+          'Ignorar todos os incidentes até o final do trimestre.',
+          'Pedir aos usuários que enviem e-mails individuais para cada desenvolvedor.'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. O gerenciamento do trabalho como tíquetes permite capturar, classificar e priorizar demandas de forma visível e controlada, evitando interrupções caóticas às equipes de desenvolvimento (Ref. 5.1.1).'
+      },
+      {
+        id: 'SIM1_Q9',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 9',
+        trackId: 'FAIXA_03',
+        syllabus: '2.1 — Fluxos de Valor (Criação de Serviços)',
+        bookRef: 'Livro CDS: Seção 4.2.1 (Projetando um Fluxo de Valor)',
+        stem: 'Uma organização está planejando introduzir um novo serviço complexo que envolve muitas equipes diferentes. Como ela deve abordar o desenho do fluxo de valor para esse serviço?',
+        options: [
+          'Deixar cada equipe desenhar sua própria etapa isoladamente sem consultar as outras.',
+          'Envolver representantes de todas as equipes relevantes desde o início para co-criar o fluxo de valor de ponta a ponta.',
+          'Focar apenas nas equipes de desenvolvimento e envolver o suporte somente após o lançamento.',
+          'Copiar exatamente o fluxo de valor de um serviço legado sem adaptações.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Envolver todas as equipes relevantes desde o início assegura que requisitos operacionais, de suporte e de negócio sejam considerados desde cedo, evitando gargalos e falhas pós-implantação (Ref. 4.2.1).'
+      },
+      {
+        id: 'SIM1_Q10',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 10',
+        trackId: 'FAIXA_01',
+        syllabus: '1.3.d — Cultura de Melhoria Contínua',
+        bookRef: 'Livro CDS: Seção 2.3.4 (Incentivando Ideias e Experimentação)',
+        stem: 'Uma organização criou uma página de "ideias" em sua intranet onde todos os colaboradores são incentivados a sugerir melhorias e experimentar novas formas de trabalhar sem medo de punição caso uma ideia falhe. O que isso demonstra?',
+        options: [
+          'Uma estrutura organizacional estritamente hierárquica.',
+          'Um programa formal de terceirização de processos.',
+          'Uma abordagem de desenvolvimento em cascata.',
+          'Uma cultura que apoia a melhoria contínua e a segurança psicológica.'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Incentivar a experimentação segura e a submissão transparente de ideias promove uma cultura de aprendizado e melhoria contínua (Ref. 2.3.4).'
+      },
+      {
+        id: 'SIM1_Q11',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 11',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.a — Design Thinking',
+        bookRef: 'Guia de Prática: Desenho de Serviço (Seção 2.2.1)',
+        stem: 'No "design thinking", qual é o foco principal do estágio inicial de "empatia"?',
+        options: [
+          'Construir protótipos funcionais em código para testar a velocidade do servidor.',
+          'Definir o orçamento detalhado e o retorno sobre investimento (ROI) do projeto.',
+          'Observar e compreender profundamente os usuários, suas necessidades, comportamentos e contexto de trabalho.',
+          'Redigir os contratos de nível operacional (OLAs) com as equipes técnicas.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. O estágio de empatia no Design Thinking consiste em observar diretamente e ouvir os usuários para entender suas dores e necessidades reais antes de propor soluções (Ref. 2.2.1 Guia Desenho de Serviço).'
+      },
+      {
+        id: 'SIM1_Q12',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 12',
+        trackId: 'FAIXA_04',
+        syllabus: '2.4.b — Gerenciamento de Incidente (Percepção de Valor)',
+        bookRef: 'Livro CDS: Seção 4.2.2.6 (Percepção de Valor na Restauração)',
+        stem: 'Qual das opções a seguir é um exemplo de valor conforme percebido por um USUÁRIO durante a resolução de um incidente?',
+        options: [
+          'O custo reduzido de licenciamento da ferramenta de monitoração.',
+          'A atualização precisa dos registros de configuração no CMDB.',
+          'A restauração rápida do serviço permitindo que ele retome seu trabalho produtivo com mínima interrupção.',
+          'A redução do tempo médio de atendimento (TMA) registrada no painel gerencial da TI.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Para o usuário, o valor está diretamente ligado à capacidade de voltar a executar suas atividades de negócio rapidamente e com uma experiência de suporte positiva (Ref. 4.2.2.6).'
+      },
+      {
+        id: 'SIM1_Q13',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 13',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.g — Comunicações Positivas',
+        bookRef: 'Livro CDS: Seção 2.3.7 (Comunicações Positivas)',
+        stem: 'Para construir bons relacionamentos profissionais com clientes e colegas, o que uma comunicação eficaz deve levar em consideração?',
+        options: [
+          'Apenas os fatos técnicos objetivos, evitando qualquer aspecto subjetivo.',
+          'Tanto as necessidades intelectuais quanto as necessidades emocionais das pessoas envolvidas.',
+          'Exclusivamente o uso de modelos automatizados de e-mail para padronizar respostas.',
+          'Apenas a hierarquia formal dos destinatários.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Comunicações positivas reconhecem e atendem tanto às necessidades intelectuais (clareza, fatos, lógica) quanto às emocionais (empatia, respeito, confiança) dos interlocutores (Ref. 2.3.7).'
+      },
+      {
+        id: 'SIM1_Q14',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 14',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.a — Gerenciamento de Filas e Visibilidade',
+        bookRef: 'Livro CDS: Seção 5.1.1 (Filas e Escalada)',
+        stem: 'Uma organização utiliza procedimentos rígidos de escalada por camadas (Nível 1 -> Nível 2 -> Nível 3), mas as equipes não têm visibilidade da carga de trabalho umas das outras, gerando acúmulo de chamados parados. Qual é uma boa abordagem para resolver isso?',
+        options: [
+          'Criar mais camadas de escalada para distribuir melhor os chamados.',
+          'Proibir que a central de serviço entre em contato com o Nível 3.',
+          'Exigir que cada analista trabalhe em pelo menos 10 incidentes simultaneamente.',
+          'Utilizar quadros visuais compartilhados (como Kanban) ou enxameação para dar visibilidade ao fluxo e equilibrar a carga.'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Dar visibilidade compartilhada às filas e adotar métodos colaborativos (como Kanban e swarming) elimina pontos cegos e gargalos entre camadas hierárquicas (Ref. 5.1.1 / 5.1.4).'
+      },
+      {
+        id: 'SIM1_Q15',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 15',
+        trackId: 'FAIXA_02',
+        syllabus: '1.4.c — Análise Avançada (Advanced Analytics)',
+        bookRef: 'Livro CDS: Seção 3.2 (Relatórios e Análise Avançada)',
+        stem: 'Qual tecnologia é usada basicamente para examinar grandes conjuntos de dados, identificar padrões ocultos e transformá-los em previsões e recomendações para apoiar decisões de negócio?',
+        options: [
+          'Automação robótica de processos (RPA)',
+          'Análise avançada (Advanced analytics)',
+          'Integração contínua (CI)',
+          'Gerenciamento de configuração'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. A análise avançada vai além de relatórios descritivos tradicionais, aplicando técnicas estatísticas e analíticas para descobrir insights profundos e fazer previsões (Ref. 3.2).'
+      },
+      {
+        id: 'SIM1_Q16',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 16',
+        trackId: 'FAIXA_01',
+        syllabus: '1.3.c — Medição e Relatórios Baseados em Resultados',
+        bookRef: 'Livro CDS: Seção 2.2.5 (Medição de Desempenho)',
+        stem: 'Ao definir metas de desempenho para equipes de suporte de serviço, quais tipos de metas são MAIS eficazes para alinhar o comportamento da equipe com a criação de valor?',
+        options: [
+          'Metas focadas apenas no volume de ligações atendidas por hora.',
+          'Metas baseadas estritamente no número de horas trabalhadas no escritório.',
+          'Metas relacionadas aos resultados de negócio, impacto positivo e satisfação do cliente.',
+          'Metas individuais competitivas que penalizam quem ajuda colegas.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Medições baseadas em resultados (outcome-based) alinham o trabalho diário ao impacto nos negócios e à experiência do cliente, evitando comportamentos disfuncionais focados apenas em volume (Ref. 2.2.5).'
+      },
+      {
+        id: 'SIM1_Q17',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 17',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.b — Modelos de Fornecimento (Insourcing)',
+        bookRef: 'Livro CDS: Seção 5.2.2 (Modelos de Fornecimento)',
+        stem: 'Uma organização decide desenvolver e manter um aplicativo estratégico utilizando exclusivamente sua própria equipe interna e sua infraestrutura existente. Qual modelo de fornecimento está sendo aplicado?',
+        options: [
+          'Offshoring',
+          'Nearshoring',
+          'Onshoring',
+          'Internalização (Insourcing)'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. A internalização (insourcing) aproveita os recursos, competências e infraestrutura internos da própria organização para criar, entregar e dar suporte aos serviços (Ref. 5.2.2).'
+      },
+      {
+        id: 'SIM1_Q18',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 18',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.d — Gerenciamento de Conhecimento',
+        bookRef: 'Guia de Prática: Gerenciamento de Conhecimento (Seção 2.1)',
+        stem: 'Uma auditoria interna apontou que os analistas gastam muito tempo resolvendo incidentes cujas soluções já foram descobertas no passado e que lições aprendidas são perdidas quando funcionários saem da empresa. Qual prática deve ser aprimorada para resolver isso?',
+        options: [
+          'Gerenciamento de conhecimento',
+          'Gerenciamento de implantação',
+          'Gerenciamento de disponibilidade',
+          'Gerenciamento de capacidade e desempenho'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. O Gerenciamento de Conhecimento captura, estrutura, compartilha e mantém informações e lições aprendidas, evitando retrabalho e perda de capital intelectual (Ref. 2.1 Guia Gerenciamento de Conhecimento).'
+      },
+      {
+        id: 'SIM1_Q19',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 19',
+        trackId: 'FAIXA_01',
+        syllabus: '1.4.d — Ferramentas de Colaboração e Fluxo de Trabalho',
+        bookRef: 'Livro CDS: Seção 2.3.6.1 (Colaboração e Fluxo de Trabalho)',
+        stem: 'Qual é um aspecto fundamental ao utilizar ferramentas digitais para apoiar a colaboração e o fluxo de trabalho entre equipes distribuídas?',
+        options: [
+          'Restringir o acesso às informações do projeto apenas aos líderes de equipe.',
+          'Garantir visibilidade compartilhada do trabalho, histórico de decisões e comunicação transparente em tempo real.',
+          'Substituir todas as reuniões de alinhamento por relatórios mensais em PDF.',
+          'Impedir que equipes de diferentes departamentos visualizem o mesmo quadro de tarefas.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Ferramentas de colaboração eficazes fornecem um espaço compartilhado e transparente onde todos acompanham o andamento do trabalho, contexto e decisões em tempo real (Ref. 2.3.6.1).'
+      },
+      {
+        id: 'SIM1_Q20',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 20',
+        trackId: 'FAIXA_04',
+        syllabus: '2.3 — Fluxos de Valor (Restauração de Serviço)',
+        bookRef: 'Livro CDS: Seção 4.2.3.1 (Fontes de Demanda na Restauração)',
+        stem: 'Quais são DUAS possíveis fontes de demanda que iniciam um fluxo de valor para restaurar um serviço em produção?\n1. Um usuário relata que não consegue entrar em um sistema.\n2. Uma ferramenta de monitoração detecta a falha de um componente de servidor.\n3. Um usuário preenche uma pesquisa de satisfação após o encerramento de um chamado.\n4. O gerente de serviço solicita uma atualização sobre o status de um incidente.',
+        options: [
+          '1 e 2',
+          '1 e 3',
+          '2 e 4',
+          '3 e 4'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A (1 e 2). O fluxo de valor de restauração de serviço é iniciado quando um usuário reporta uma interrupção/degradação (1) ou quando sistemas de monitoração e eventos detectam proativamente uma falha (2) (Ref. 4.2.3.1).'
+      },
+      {
+        id: 'SIM1_Q21',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 21',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.c — Integração e Gerenciamento de Serviços (SIAM)',
+        bookRef: 'Livro CDS: Seção 5.2.4 (SIAM)',
+        stem: 'Qual conceito descreve o gerenciamento de ponta a ponta de serviços entregues por múltiplos fornecedores internos e externos coordenados por meio de uma única entidade integradora?',
+        options: [
+          'Shift-left operacional',
+          'Enxameação (Swarming)',
+          'Integração contínua (CI)',
+          'Integração e gerenciamento de serviço (SIAM)'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. O SIAM estabelece a governança e a coordenação integrada de ponta a ponta entre múltiplos fornecedores de serviço através de uma única entidade integradora (Ref. 5.2.4).'
+      },
+      {
+        id: 'SIM1_Q22',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 22',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.a — Considerações de Construir vs. Comprar',
+        bookRef: 'Livro CDS: Seção 5.2.1 (Construir vs. Comprar)',
+        stem: 'Sob quais circunstâncias uma organização deve optar por CONSTRUIR uma solução de software internamente em vez de comprar um produto comercial pronto?',
+        options: [
+          'Quando o software atende a um processo administrativo padrão idêntico ao de outras empresas.',
+          'Quando a organização não possui equipe de desenvolvimento e precisa da solução na próxima semana.',
+          'Quando não existe uma opção adequada no mercado e construir internamente proporcionará uma vantagem competitiva quantificável.',
+          'Quando a organização deseja evitar qualquer custo de manutenção futura.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Construir internamente justifica-se quando o componente é um diferencial competitivo estratégico não disponível pronto no mercado e a organização dispõe de competência para criá-lo e mantê-lo (Ref. 5.2.1).'
+      },
+      {
+        id: 'SIM1_Q23',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 23',
+        trackId: 'FAIXA_05',
+        syllabus: '1.2 — Shift-Left',
+        bookRef: 'Livro CDS: Seção 5.1.5 (Desafios do Shift-Left)',
+        stem: 'Qual é um desafio comum que uma organização deve gerenciar ao aplicar uma abordagem "shift-left" no suporte ao usuário?',
+        options: [
+          'Redução da satisfação dos usuários devido ao atendimento mais rápido.',
+          'Necessidade de investir em treinamento, documentação e ferramentas para capacitar a equipe de linha de frente a lidar com tarefas mais complexas.',
+          'Aumento do número de especialistas de terceiro nível necessários para atender chamados simples.',
+          'Eliminação completa da necessidade de uma base de conhecimento.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Transferir resoluções para a linha de frente (ou autoatendimento) exige capacitação técnica, artigos de conhecimento claros e ferramentas adequadas para que a 1ª linha não fique sobrecarregada sem preparo (Ref. 5.1.5).'
+      },
+      {
+        id: 'SIM1_Q24',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 24',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.c — Perfis de Competência',
+        bookRef: 'Livro CDS: Seção 2.2.2 (Tabela 2.1 — Perfis de Competência)',
+        stem: 'De acordo com os quatro perfis genéricos de competência do ITIL 4 CDS, qual perfil tem como foco principal inspirar, definir direção e motivar outras pessoas a alcançarem objetivos comuns?',
+        options: [
+          'Administrador',
+          'Líder',
+          'Especialista técnico',
+          'Coordenador / Comunicador'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Na Tabela 2.1 do livro CDS, o perfil de Líder foca em visão, direção, tomada de decisão estratégica e motivação das pessoas (Ref. 2.2.2).'
+      },
+      {
+        id: 'SIM1_Q25',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 25',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.b — Priorização do Trabalho',
+        bookRef: 'Livro CDS: Seção 5.1.3 (Priorização e Escolha Seletiva)',
+        stem: 'Uma equipe de suporte permite que os analistas escolham livremente quais chamados atender na fila. Como resultado, incidentes complexos de alta prioridade estão sendo ignorados porque os analistas preferem resolver chamados simples de baixa prioridade. O que a organização deve implementar?',
+        options: [
+          'Regras claras de triagem e priorização obrigatória (como WSJF ou matriz de impacto/urgência) que direcionem o trabalho pelos itens mais críticos primeiro.',
+          'Premiar os analistas exclusivamente pelo número total de tíquetes fechados por dia.',
+          'Remover o campo de prioridade da ferramenta de gerenciamento de serviços.',
+          'Permitir que os usuários definam todos os seus chamados como prioridade crítica.'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Sem critérios claros de triagem e governança da fila, ocorre o "cherry-picking" (escolha dos mais fáceis). Regras objetivas de priorização garantem que o trabalho de maior impacto de negócio seja tratado primeiro (Ref. 5.1.3).'
+      },
+      {
+        id: 'SIM1_Q26',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 26',
+        trackId: 'FAIXA_02',
+        syllabus: '1.4.h — Modelo de Informação',
+        bookRef: 'Livro CDS: Seção 3.8 (Modelo de Informação)',
+        stem: 'Qual ferramenta conceitual ajuda uma organização a compreender a estrutura de seus serviços de tecnologia e negócios, seus componentes e os relacionamentos entre os dados utilizados pelas práticas?',
+        options: [
+          'Um plano de continuidade de negócios',
+          'Um modelo de informação',
+          'Uma pesquisa de satisfação do colaborador',
+          'Um acordo de nível operacional (OLA)'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Um modelo de informação cria uma compreensão compartilhada dos sistemas, entidades de dados, terminologia e relacionamentos estruturais em toda a organização (Ref. 3.8).'
+      },
+      {
+        id: 'SIM1_Q27',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 27',
+        trackId: 'FAIXA_05',
+        syllabus: '1.2 — Etapas para Criar uma Abordagem Shift-Left',
+        bookRef: 'Livro CDS: Seção 5.1.5 (Tabela 5.1 — Implementação do Shift-Left)',
+        stem: 'Na sequência de etapas para implementar uma abordagem "shift-left", o que deve ser feito para garantir a adesão das equipes e usuários após identificar as oportunidades e esclarecer custos e benefícios?',
+        options: [
+          'Desligar imediatamente todos os canais telefônicos de suporte.',
+          'Demitir os analistas que não atingirem a meta na primeira semana.',
+          'Comunicar e socializar os benefícios da iniciativa com todas as partes interessadas relevantes.',
+          'Ocultar os indicadores de desempenho para evitar resistência.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Conforme a Tabela 5.1 do CDS, comunicar e socializar os benefícios às partes interessadas (equipes de 1ª e 2ª linha, clientes e gestores) é essencial para construir engajamento e alinhar expectativas (Ref. 5.1.5).'
+      },
+      {
+        id: 'SIM1_Q28',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 28',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.a — Central de Serviço',
+        bookRef: 'Guia de Prática: Central de Serviço (Seção 2.1)',
+        stem: 'Como a prática de "central de serviço" contribui para um fluxo de valor logo após a implantação de uma atualização importante de software?',
+        options: [
+          'Escrevendo o código de correção para bugs encontrados no banco de dados.',
+          'Atuando como ponto único de contato para capturar feedback, dúvidas e incidentes dos usuários e comunicar informações de status.',
+          'Aprovando formalmente o orçamento para a próxima versão do sistema.',
+          'Executando testes automatizados de regressão no ambiente de desenvolvimento.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Após uma liberação/atualização, a Central de Serviço atua na linha de frente capturando relatos, orientando usuários com base nos novos artigos de conhecimento e comunicando status (Ref. 2.1 Guia Central de Serviço).'
+      },
+      {
+        id: 'SIM1_Q29',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 29',
+        trackId: 'FAIXA_05',
+        syllabus: '1.2 — Shift-Left no Desenvolvimento',
+        bookRef: 'Livro CDS: Seção 5.1.5 (Shift-Left)',
+        stem: 'Qual conceito envolve mover atividades de teste, garantia de qualidade e correção de defeitos para fases anteriores no ciclo de vida de desenvolvimento de software?',
+        options: [
+          'Shift-left',
+          'Offshoring',
+          'SIAM',
+          'Gerenciamento de capacidade'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. No desenvolvimento, shift-left significa antecipar testes e validações para o início do ciclo de vida ("à esquerda"), reduzindo o custo e o impacto de defeitos em produção (Ref. 5.1.5).'
+      },
+      {
+        id: 'SIM1_Q30',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 30',
+        trackId: 'FAIXA_03',
+        syllabus: '2.1 — Abordagem Ágil vs. Cascata',
+        bookRef: 'Livro CDS: Seção 4.2.2 (Abordagens Ágeis na Criação de Serviços)',
+        stem: 'Qual é uma vantagem fundamental de adotar uma abordagem ágil para criar serviços em uma organização tradicionalmente hierárquica?',
+        options: [
+          'Permite entregas incrementais frequentes com feedback rápido dos clientes e adaptação contínua a mudanças de requisitos.',
+          'Elimina completamente a necessidade de planejar ou testar o software.',
+          'Garante que todos os requisitos sejam congelados por dois anos antes de qualquer entrega.',
+          'Reforça o isolamento funcional entre desenvolvedores e operações.'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Abordagens ágeis entregam valor em incrementos curtos, promovem colaboração multifuncional e permitem ajustar o produto com base no feedback real dos usuários (Ref. 4.2.2).'
+      },
+      {
+        id: 'SIM1_Q31',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 31',
+        trackId: 'FAIXA_02',
+        syllabus: '1.4.f — Machine Learning Supervisionado',
+        bookRef: 'Livro CDS: Seção 3.6.2 (Aprendizado de Máquina Supervisionado)',
+        stem: 'Do que depende diretamente a precisão e o desempenho de um sistema de aprendizado de máquina (machine learning) SUPERVISIONADO?',
+        options: [
+          'Da ausência total de dados históricos durante a fase de configuração.',
+          'Da qualidade, relevância e precisão dos dados rotulados utilizados durante o treinamento do modelo.',
+          'Da intervenção manual de um analista aprovando cada previsão individual em tempo real.',
+          'Exclusivamente da velocidade da conexão de internet dos usuários finais.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Modelos supervisionados aprendem a partir de pares de entrada/saída rotulados; se os dados de treinamento forem enviesados, incompletos ou imprecisos, o modelo produzirá resultados falhos (Ref. 3.6.2).'
+      },
+      {
+        id: 'SIM1_Q32',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 32',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.f — Pesquisas com o Colaborador',
+        bookRef: 'Livro CDS: Seção 2.2.4.1 (Pesquisas de Satisfação do Colaborador)',
+        stem: 'Qual afirmativa sobre pesquisas de satisfação com o colaborador está CORRETA?',
+        options: [
+          'Devem ser realizadas apenas uma vez a cada cinco anos para não distrair as equipes.',
+          'Devem ser sempre anônimas e exclusivamente quantitativas, sem espaço para comentários.',
+          'Devem combinar mecanismos formais e informais, aplicados tanto no nível local da equipe quanto no nível organizacional.',
+          'Servem apenas para calcular bônus financeiros da alta diretoria.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. A combinação de pesquisas formais periódicas com feedback informal contínuo (nos níveis local e organizacional) fornece uma visão completa e oportuna do moral e engajamento das equipes (Ref. 2.2.4.1).'
+      },
+      {
+        id: 'SIM1_Q33',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 33',
+        trackId: 'FAIXA_01',
+        syllabus: '1.3.a — Cultura de Não Culpar (Blameless Culture)',
+        bookRef: 'Livro CDS: Seção 2.3.3.7 / 2.3.5 (Cultura de Não Culpar)',
+        stem: 'Uma start-up de tecnologia incentiva seus colaboradores a fornecerem feedback honesto focado nas ações e nos processos, e não em culpar pessoas quando ocorrem falhas. Qual é o principal benefício dessa prática?',
+        options: [
+          'Eliminar a responsabilidade individual sobre a qualidade do trabalho.',
+          'Construir confiança e segurança psicológica para que problemas sejam expostos cedo e resolvidos sistemicamente.',
+          'Reduzir a necessidade de monitoração técnica dos serviços.',
+          'Evitar que gestores precisem tomar decisões difíceis.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Uma cultura de não culpar (blameless) encoraja a transparência e o aprendizado contínuo, pois as pessoas não escondem erros por medo de punição (Ref. 2.3.3.7).'
+      },
+      {
+        id: 'SIM1_Q34',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 34',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.b — Priorização do Trabalho',
+        bookRef: 'Livro CDS: Seção 5.1.3 (Priorização)',
+        stem: 'Requisições de mudança de baixa prioridade estão demorando meses para serem atendidas pelas equipes de desenvolvimento, gerando insatisfação crescente nas áreas de negócio. O que a organização deve fazer?',
+        options: [
+          'Cancelar automaticamente qualquer requisição que tenha mais de 30 dias.',
+          'Revisar o método de priorização e alocar capacidade equilibrada ou reavaliar prioridades dinamicamente ao longo do tempo.',
+          'Classificar todas as requisições futuras como emergenciais.',
+          'Remover o formulário de requisição de mudança do portal de serviços.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Revisar os critérios de priorização (considerando custo de atraso e tempo de espera) e equilibrar a capacidade evita o abandono crônico de demandas menores que agregam valor cumulativo (Ref. 5.1.3).'
+      },
+      {
+        id: 'SIM1_Q35',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 35',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.d — Gerenciamento de Liberação',
+        bookRef: 'Guia de Prática: Gerenciamento de Liberação (Seção 2.3)',
+        stem: 'Treinar as equipes de suporte, publicar artigos de autoatendimento para os usuários e coordenar o suporte inicial pós-produção (early life support) são atividades de qual prática?',
+        options: [
+          'Gerenciamento de liberação',
+          'Gerenciamento de implantação',
+          'Gerenciamento de problema',
+          'Gerenciamento de configuração de serviço'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. O Gerenciamento de Liberação prepara o ambiente organizacional e operacional para que o serviço seja efetivamente usado, incluindo treinamento, documentação e suporte inicial (Ref. 2.3 Guia Gerenciamento de Liberação).'
+      },
+      {
+        id: 'SIM1_Q36',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 36',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.e — Gerenciamento de Nível de Serviço',
+        bookRef: 'Guia de Prática: Gerenciamento de Nível de Serviço (Seção 2.4.1, Tabela 2.3)',
+        stem: 'Como o princípio orientador da ITIL "Foco no valor" é aplicado na prática de "gerenciamento de nível de serviço"?',
+        options: [
+          'Medindo exclusivamente o tempo de atividade (uptime) de cada servidor individual.',
+          'Definindo e avaliando metas de serviço com base nos resultados de negócio e na experiência real percebida pelos consumidores.',
+          'Aplicando multas automáticas às equipes técnicas sempre que um alerta ocorrer.',
+          'Redigindo SLAs técnicos longos com terminologia complexa de infraestrutura.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Aplicar "Foco no valor" ao SLM significa medir o que realmente importa para os resultados e a experiência dos consumidores de serviço, não apenas métricas técnicas isoladas (Ref. 2.4.1 Guia SLM).'
+      },
+      {
+        id: 'SIM1_Q37',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 37',
+        trackId: 'FAIXA_03',
+        syllabus: '2.1 — Fluxos de Valor e Compartilhamento de Informação',
+        bookRef: 'Livro CDS: Seção 3.1.1.1 / 4.2 (Integração no Fluxo de Valor)',
+        stem: 'Os agentes da central de serviço reclamam que frequentemente descobrem mudanças e novos recursos apenas quando os usuários ligam relatando dúvidas ou problemas após a entrada em produção. Qual é a causa raiz mais provável desse problema?',
+        options: [
+          'Falta de ferramentas de monitoração de rede.',
+          'Excesso de artigos publicados na base de conhecimento.',
+          'Falta de integração e comunicação entre as equipes de mudança/liberação e a central de serviço ao longo do fluxo de valor.',
+          'Uso excessivo de reuniões diárias (stand-ups) na central de serviço.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Quando a Central de Serviço é excluída do fluxo de valor de criação/mudança, ela não recebe informações antecipadas nem treinamento sobre novas liberações, prejudicando o suporte (Ref. 3.1.1.1).'
+      },
+      {
+        id: 'SIM1_Q38',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 38',
+        trackId: 'FAIXA_03',
+        syllabus: '2.1 — Abordagem "De Fora para Dentro" (Outside-In)',
+        bookRef: 'Livro CDS: Seção 4.1.3.2 (Perspectiva de Fora para Dentro)',
+        stem: 'Qual das opções a seguir é o MELHOR exemplo de uma abordagem "de fora para dentro" (outside-in) ao desenhar um serviço?',
+        options: [
+          'Configurar alertas de servidor com base na capacidade máxima do hardware instalado.',
+          'Mapear a jornada do cliente e estruturar os resultados do serviço a partir das necessidades e expectativas do usuário.',
+          'Definir o horário de atendimento do suporte com base exclusivamente na escala preferida dos analistas.',
+          'Escolher uma ferramenta de ITSM apenas porque a equipe de banco de dados já conhece sua linguagem.'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. A perspectiva "de fora para dentro" parte da experiência, jornada e resultados desejados pelo cliente/usuário para então desenhar os processos e recursos internos necessários (Ref. 4.1.3.2).'
+      },
+      {
+        id: 'SIM1_Q39',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 39',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.e — Validação e Teste de Serviço',
+        bookRef: 'Guia de Prática: Validação e Teste de Serviço (Seção 2.1)',
+        stem: 'Existe um conflito entre a equipe de negócios, que exige liberações rápidas pulando testes, e a equipe de qualidade, que deseja testar exaustivamente cada detalhe antes de qualquer liberação. Como a prática de "validação e teste de serviço" resolve esse equilíbrio?',
+        options: [
+          'Eliminando todos os testes não funcionais para ganhar velocidade.',
+          'Bloqueando todas as liberações até que 100% de cobertura manual seja atingida.',
+          'Adotando uma abordagem baseada em risco que prioriza testes conforme a probabilidade e o impacto de falhas, combinada com automação.',
+          'Transferindo a responsabilidade pelos testes exclusivamente para os usuários finais.'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Como testes exaustivos são inviáveis, a prática equilibra velocidade e qualidade avaliando riscos (probabilidade x impacto) e automatizando testes repetitivos (Ref. 2.1 Guia Validação e Teste de Serviço).'
+      },
+      {
+        id: 'SIM1_Q40',
+        simulado: 1,
+        source: 'SIM1',
+        displayLabel: 'Simulado 1 — Questão 40',
+        trackId: 'FAIXA_02',
+        syllabus: '2.2.c / 1.4.g — Entrega Contínua vs. Implantação Contínua',
+        bookRef: 'Guia de Gerenciamento de Implantação (Seção 2.2.2) / Livro CDS (Seção 3.7)',
+        stem: 'Uma equipe de desenvolvimento automatizou a construção, integração e todos os testes de seu software, deixando-o sempre pronto para produção, mas mantém uma verificação e aprovação humana final antes de implantar no ambiente de produção. Qual abordagem está sendo usada?',
+        options: [
+          'Implantação contínua (Continuous deployment)',
+          'Entrega contínua (Continuous delivery)',
+          'Desenvolvimento em cascata (Waterfall)',
+          'Implantação Big Bang manual'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Na Entrega Contínua (Continuous Delivery), o software passa por testes automatizados e está sempre pronto para ser liberado, mas a implantação final em produção depende de uma decisão/aprovação humana (ao contrário da Implantação Contínua, que é 100% automatizada até produção) (Ref. 2.2.2).'
+      },
+
+      // ==================== SIMULADO 2 (SAMPLE PAPER 2 v1.2.1 - 40 QUESTÕES) ====================
+      {
+        id: 'SIM2_Q1',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 1',
+        trackId: 'FAIXA_03',
+        syllabus: '2.1 — Fluxos de Valor',
+        bookRef: 'Livro CDS: Seção 4.1.1 (Escopo do Fluxo de Valor)',
+        stem: 'Uma organização tem um fluxo de valor para a criação de novos serviços. O fluxo de valor é iniciado pelos requisitos do cliente e termina com os aplicativos prontos para implantação. Os clientes reclamaram que eles precisam esperar muito tempo pelos serviços.\nQual é a MELHOR maneira de melhorar o fluxo de valor?',
+        options: [
+          'Reduzir o tempo de teste em cada etapa para agilizar o tempo de entrada no mercado dos serviços',
+          'Criar ações no fluxo de valor para atualizar os clientes sobre as datas propostas para os serviços entrarem em produção',
+          'Examinar as etapas e ações na cadeia de valor para identificar melhorias em suas durações',
+          'Estender o escopo do fluxo de valor para incluir as etapas necessárias para disponibilizar o serviço aos usuários'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. O fluxo de valor atual termina antes de os serviços serem entregues ao cliente e desconsidera os atrasos entre os aplicativos prontos para implantação e sua disponibilização efetiva para uso. "Um fluxo de valor termina na criação ou restauração do valor por meio do funcionamento de produtos ou serviços." (Ref. 4.1.1).'
+      },
+      {
+        id: 'SIM2_Q2',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 2',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.b — Colaboração entre Equipes',
+        bookRef: 'Livro CDS: Seção 2.3.5 (Cooperação e Colaboração)',
+        stem: 'O que é ESSENCIAL para a colaboração efetiva entre duas equipes?',
+        options: [
+          'Uma equipe ajudando a outra a atingir suas metas',
+          'Ambas as equipes cooperando no compartilhamento de informações',
+          'Um alto nível de confiança entre as equipes',
+          'Ambas as equipes com tecnologia adequada para dar suporte juntas ao trabalho'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. "É impossível impor a colaboração, pois ela se baseia em metas compartilhadas e um alto nível de confiança." (Ref. 2.3.5). As opções A e B descrevem cooperação (metas individuais), e D limita-se a ferramentas.'
+      },
+      {
+        id: 'SIM2_Q3',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 3',
+        trackId: 'FAIXA_02',
+        syllabus: '1.4.a — Suítes de Ferramentas Integradas',
+        bookRef: 'Livro CDS: Seção 3.9.1 (Suítes Integradas de ITSM)',
+        stem: 'Qual ferramenta tem MAIS probabilidade de ser usada para automatizar fluxos de trabalho, bem como para comunicação com as partes interessadas?',
+        options: [
+          'Automação robótica de processos (RPA - robotic process automation)',
+          'Integração e entrega/implantação contínua',
+          'Suíte de ferramentas integradas de gerenciamento de serviço',
+          'Relatório e análise avançada'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. As suítes de ferramentas de gerenciamento de serviço integradas "automatizam o gerenciamento de fluxo de trabalho e registros, além de atuarem como ferramentas de comunicação e engajamento" (Ref. 3.9.1).'
+      },
+      {
+        id: 'SIM2_Q4',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 4',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.c — Integração e Gerenciamento de Serviços (SIAM)',
+        bookRef: 'Livro CDS: Seção 5.2.4 (SIAM)',
+        stem: 'Qual conceito permite que as organizações coordenem e combinem atividades de vários fornecedores em um fluxo de valor?',
+        options: [
+          'Integração e gerenciamento de serviço',
+          'Internalização de trabalho',
+          'Comoditificação',
+          'Modelo MOSCOW'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. "O gerenciamento e a integração de serviço (SIAM) se referem a uma abordagem pela qual as organizações gerenciam e integram vários fornecedores em um fluxo de valor." (Ref. 5.2.4).'
+      },
+      {
+        id: 'SIM2_Q5',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 5',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.a — Gerenciamento do Trabalho como Tíquetes',
+        bookRef: 'Livro CDS: Seção 5.1.1 (Experiência do Usuário e Tíquetes)',
+        stem: 'Uma organização recebeu feedback de usuários de que as experiências que tiveram ao criar tíquetes para incidentes e requisições de serviço foram impessoais.\nQual é o MELHOR aprimoramento a ser feito em resposta a esse feedback?',
+        options: [
+          'Substituir o uso de tíquetes por atividades de enxameação colaborativa para melhorar o trabalho em equipe',
+          'Reduzir a visibilidade de sistemas e registros para criar uma experiência inicial intuitiva',
+          'Revisar os níveis de priorização e reduzir o tempo que se leva para resolver incidentes e requisições de serviço',
+          'Aumentar o número de campos em tíquetes para incidentes e requisições de serviço para coletar mais informações pessoais'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Os provedores eficazes afastam-se de formulários técnicos frios para interfaces intuitivas que obscurecem a complexidade do registro técnico, oferecendo uma representação mais humana enquanto o sistema mantém os registros em segundo plano (Ref. 5.1.1).'
+      },
+      {
+        id: 'SIM2_Q6',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 6',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.b — Modelos de Fornecimento (Offshoring)',
+        bookRef: 'Livro CDS: Seção 5.2.2 (Modelos de Fornecimento)',
+        stem: 'Uma organização selecionou um fornecedor sediado em um país longe do país principal da organização.\nQual das alternativas abaixo exemplifica isso?',
+        options: [
+          'Offshoring',
+          'Internalização',
+          'Nearshoring',
+          'Onshoring'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. O offshoring ocorre quando os fornecedores estão localizados em um país ou continente distante, geralmente com grande diferença de fuso horário (Ref. 5.2.2). Nearshoring envolve países próximos/mesmo fuso; Onshoring é no mesmo país.'
+      },
+      {
+        id: 'SIM2_Q7',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 7',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.a — Priorização de Requisitos (MoSCoW)',
+        bookRef: 'Livro CDS: Seção 5.2.1.2 (Método MoSCoW)',
+        stem: 'Uma organização deseja criar um conjunto consolidado de requisitos de suas partes interessadas para uma nova ferramenta. A organização está no processo de classificar e priorizar cada requisito para determinar a importância de cada um.\nQual conceito ou abordagem MELHOR auxilia a organização na tomada dessas decisões?',
+        options: [
+          'Gerenciamento do trabalho como tíquetes',
+          'Integração e gerenciamento de serviço',
+          'Integração e compartilhamento de dados',
+          'MOSCOW'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. O método MoSCoW (Must have, Should have, Could have, Won\'t have) é uma técnica de priorização baseada em negociação com partes interessadas para acordar explicitamente a importância de cada requisito (Ref. 5.2.1.2).'
+      },
+      {
+        id: 'SIM2_Q8',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 8',
+        trackId: 'FAIXA_01',
+        syllabus: '1.3.d — Cultura de Melhoria Contínua',
+        bookRef: 'Livro CDS: Seção 2.3.4 e 2.3.8 (Transparência nas Ideias)',
+        stem: 'Uma organização estabeleceu um registro de melhoria contínua e um processo simples para coletar feedback de colaboradores. Com o tempo, a organização percebeu que os colaboradores hesitam em sugerir melhorias.\nQual é a causa MAIS PROVÁVEL para a hesitação dos colaboradores?',
+        options: [
+          'Procedimentos confusos para envio de ideias',
+          'A falta de um sistema de recompensa para envio de ideias',
+          'As ideias dos colaboradores não resultaram nas economias de custo desejadas',
+          'Uma falta de transparência em como as ideias são analisadas e colocadas em prática'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Quando os colaboradores não sabem o que acontece com suas sugestões após o envio (falta de transparência na análise e implementação), perdem a confiança e deixam de contribuir (Ref. 2.3.4 / 2.3.8).'
+      },
+      {
+        id: 'SIM2_Q9',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 9',
+        trackId: 'FAIXA_03',
+        syllabus: '2.1 — Documentação de Fluxos de Valor',
+        bookRef: 'Livro CDS: Seção 4.1.3.1 e 4.1.3.4 (Granularidade e Perspectiva)',
+        stem: 'Uma equipe de TI em uma grande organização multinacional deseja documentar o trabalho que faz usando fluxos de valor.\nO que ela deve fazer PRIMEIRO?',
+        options: [
+          'Concordar com o nível apropriado de detalhes e perspectiva descrevendo o fluxo de valor',
+          'Identificar todas as práticas que a organização está usando atualmente',
+          'Conscientizar a equipe sobre as políticas de governança da organização',
+          'Iniciar um exercício de solicitação de proposta (RFP) para encontrar um consultor que possa documentar os fluxos de valor'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Antes de mapear práticas ou políticas, a equipe deve concordar com o nível de granularidade (detalhes) e se o fluxo representará o estado atual real ou o estado futuro aspiracional (Ref. 4.1.3.1 / 4.1.3.4).'
+      },
+      {
+        id: 'SIM2_Q10',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 10',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.b — Enxameação (Swarming)',
+        bookRef: 'Livro CDS: Seção 5.1.4 (Swarming Drop-in)',
+        stem: 'Uma equipe de central de serviço usa uma ferramenta de colaboração para trabalhar com especialistas no assunto (SMEs). A ferramenta notifica os SMEs relevantes que a respectiva assistência é necessária. Assim, a equipe pode colaborar com os SMEs respondentes em tempo real para resolver incidentes mais rapidamente.\nQual das alternativas exemplifica isso?',
+        options: [
+          'Enxameação',
+          'Shift-left',
+          'Automação robótica de processos (RPA - robotic process automation)',
+          'Integração contínua'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Este é um exemplo clássico de enxameação (swarming do tipo drop-in), onde especialistas são acionados em tempo real para colaborar na análise e resolução rápida de um item (Ref. 5.1.4).'
+      },
+      {
+        id: 'SIM2_Q11',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 11',
+        trackId: 'FAIXA_06',
+        syllabus: '3.2.a — Considerações de Construir vs. Comprar',
+        bookRef: 'Livro CDS: Seção 5.2.1 (Construir vs. Comprar)',
+        stem: 'Quais são os DOIS motivos pelos quais uma organização escolheria comprar um produto de um fornecedor em vez de construí-lo internamente?\n1. Os processos da organização para criar o produto são imaturos\n2. O trabalho necessário para criar o produto é previsível e repetitivo\n3. A criação do produto depende do conhecimento detido pela equipe da organização\n4. A conformidade com padrões e políticas é essencial',
+        options: [
+          '1 e 2',
+          '2 e 3',
+          '3 e 4',
+          '1 e 4'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A (1 e 2). Comprar de parceiros/fornecedores funciona melhor quando os processos internos são imaturos (1) e o trabalho é previsível/commodity (2). Já 3 e 4 são motivos para construir internamente (Ref. 5.2.1).'
+      },
+      {
+        id: 'SIM2_Q12',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 12',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.a — Central de Serviço (Omnicanal)',
+        bookRef: 'Guia de Prática: Central de Serviço (Seção 2.4.1)',
+        stem: 'Um usuário registrou um incidente usando o chat e foi transferido para um agente da central de serviço por telefone. O agente fez as mesmas perguntas que o usuário já tinha respondido pelo chat.\nQual ferramenta ou técnica MELHOR ajudaria a evitar essa situação?',
+        options: [
+          'Comunicações por multicanal',
+          'Comunicações por omnicanal',
+          'Shift-left',
+          'Empatia de serviço'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Comunicações por omnicanal integram os diferentes canais de atendimento para que o histórico e o contexto fornecidos no chat fiquem imediatamente disponíveis ao agente no telefone (Ref. 2.4.1 Guia Central de Serviço).'
+      },
+      {
+        id: 'SIM2_Q13',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 13',
+        trackId: 'FAIXA_01',
+        syllabus: '1.3.a — Tarefas Algorítmicas vs. Heurísticas',
+        bookRef: 'Livro CDS: Seção 2.3.5.1 (Tarefas Algorítmicas e Heurísticas)',
+        stem: 'Uma organização gerencia o suporte de seus serviços usando procedimentos estabelecidos. No entanto, houve muitas reclamações da equipe de suporte de que esses procedimentos estabelecidos a impede de ser criativa na resolução de incidentes complexos.\nQual abordagem ajudaria a melhorar essa situação?',
+        options: [
+          'Machine learning (aprendizado de máquina)',
+          'Shift-left',
+          'Tarefas algorítmicas',
+          'Tarefas heurísticas'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Enquanto tarefas algorítmicas seguem instruções fixas passo a passo, tarefas heurísticas dependem da inventividade humana, permitindo que o profissional explore, aprenda e crie soluções para problemas complexos (Ref. 2.3.5.1).'
+      },
+      {
+        id: 'SIM2_Q14',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 14',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.a — Enxameação (Swarming)',
+        bookRef: 'Livro CDS: Seção 5.1.4 (Swarming)',
+        stem: 'Qual das alternativas abaixo é um exemplo de enxameação?',
+        options: [
+          'Um engenheiro de suporte da segunda linha é alocado por um período para resolver um incidente antes da escalada',
+          'Um grupo de desenvolvedores se reúne para decidir quem é melhor para resolver um problema específico de codificação',
+          'Um grupo de usuários contata a central de serviço ao mesmo tempo com incidentes relacionados',
+          'Várias equipes de suporte são alocadas para trabalhar em filas de tíquete separadas'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Enxameação é o método colaborativo onde vários especialistas trabalham juntos em um item até ficar evidente quem está mais bem posicionado para concluí-lo, liberando os demais (Ref. 5.1.4).'
+      },
+      {
+        id: 'SIM2_Q15',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 15',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.a — Estruturas Organizacionais',
+        bookRef: 'Livro CDS: Seção 2.1.1 (Estruturas Organizacionais)',
+        stem: 'Qual forma de estrutura organizacional dispõe recursos com base no controle, nas linhas de autoridade ou no domínio técnico?',
+        options: [
+          'Estrutura funcional',
+          'Estrutura divisional',
+          'Estrutura matricial',
+          'Estrutura plana'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Estruturas funcionais são hierárquicas e organizam os recursos por especialidade técnica, linhas de autoridade e controle funcional (Ref. 2.1.1).'
+      },
+      {
+        id: 'SIM2_Q16',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 16',
+        trackId: 'FAIXA_03',
+        syllabus: '2.1 — Conceito de Fluxo de Valor Completo',
+        bookRef: 'Livro CDS: Seção 4.1.3.2 (Da Demanda ao Valor)',
+        stem: 'Uma organização está documentando seus fluxos de valor para ajudar a comunicação e a colaboração.\nQual das alternativas abaixo é um exemplo de fluxo de valor completo?',
+        options: [
+          '"Atualizar um banco de dados", que começa com a implantação de novos componentes (atividade de "desenho e transição") e termina com a entrega do banco de dados à equipe de operações de TI',
+          '"Solicitar e processar feedback", que começa com contatar o cliente (atividade de "engajar") e termina com a tomada de ação sobre o feedback (atividade de "melhorar")',
+          '"Comprar novo equipamento", que começa com o planejamento do financiamento da compra (atividade de "planejar") e termina com a compra do equipamento (atividade de "obtenção/construção")',
+          '"Provisionar o usuário com um novo telefone", que começa com a demanda do usuário por um novo telefone e termina com o valor para o fornecedor do telefone e para o usuário'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. "Um fluxo de valor sempre começa com a demanda e termina com o valor sendo criado ou restaurado para uma ou mais partes interessadas." As outras opções param em atividades intermediárias (Ref. 4.1.3.2).'
+      },
+      {
+        id: 'SIM2_Q17',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 17',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.e — Gerenciamento de Nível de Serviço',
+        bookRef: 'Livro CDS: Seção 4.2.2.3 (Contribuição das Práticas na Restauração)',
+        stem: 'Uma equipe de suporte implantou uma correção para um incidente e está verificando se ele foi resolvido.\nQual das alternativas abaixo é exemplo da contribuição de fluxo de valor feita pela prática "gerenciamento de nível de serviço" nessa etapa do fluxo de valor?',
+        options: [
+          'Fornecer informações para avaliar o impacto de um incidente',
+          'Fornecer informações para avaliar a suficiência do nível de serviço atingido',
+          'Fornecer informações sobre a correção e a restauração do incidente',
+          'Fornecer informações para avaliar as iniciativas de melhoria do nível de serviço'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Após a implantação da correção, o Gerenciamento de Nível de Serviço fornece informações para avaliar a suficiência do nível de serviço restaurado e a pontualidade da restauração (Ref. 4.2.2.3).'
+      },
+      {
+        id: 'SIM2_Q18',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 18',
+        trackId: 'FAIXA_05',
+        syllabus: '1.2 — Shift-Left',
+        bookRef: 'Livro CDS: Seção 5.1.5 (Shift-Left no Suporte)',
+        stem: 'Qual abordagem permite que uma proporção maior de incidentes seja resolvida pela equipe de linha de frente, e não pela equipe da segunda linha?',
+        options: [
+          'Shift-left',
+          'Integração e gerenciamento de serviço',
+          'Medição da satisfação do colaborador',
+          'Medição baseada nos efeitos e relatórios'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Em ambientes de suporte, a prática shift-left transfere atividades de diagnóstico e resolução das equipes especialistas (2ª/3ª linha) para equipes generalistas de linha de frente ou autoatendimento (Ref. 5.1.5).'
+      },
+      {
+        id: 'SIM2_Q19',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 19',
+        trackId: 'FAIXA_02',
+        syllabus: '1.4.g — CI/CD',
+        bookRef: 'Livro CDS: Seção 3.7.1 (CI/CD)',
+        stem: 'Qual destas alternativas é uma característica de CI/CD?',
+        options: [
+          'Estruturas de desenvolvimento linear',
+          'Longos períodos entre liberações',
+          'Mudanças frequentes de código para o ambiente de produção',
+          'Trabalho tático que é reativo'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. CI/CD promove mudanças frequentes e pequenas de código que são continuamente integradas, testadas e disponibilizadas para produção, evitando longos ciclos lineares (Ref. 3.7.1).'
+      },
+      {
+        id: 'SIM2_Q20',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 20',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.a — Design Thinking',
+        bookRef: 'Guia de Prática: Desenho de Serviço (Seção 2.2.1)',
+        stem: 'Como o "design thinking" recomenda que sejam estabelecidos os requisitos do usuário inicial para um novo serviço?',
+        options: [
+          'Observando usuários à medida que eles realizam seu trabalho normal',
+          'Realizando um workshop e fazendo aos usuários perguntas relevantes',
+          'Criando protótipos de trabalho e vendo como os usuários reagem a eles',
+          'Solicitando ao gerenciamento para definir o problema que o novo serviço resolverá'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. O estágio de empatia do Design Thinking recomenda a observação direta das pessoas enquanto realizam seu trabalho normal para descobrir necessidades reais muitas vezes não verbalizadas (Ref. 2.2.1 Guia Desenho de Serviço).'
+      },
+      {
+        id: 'SIM2_Q21',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 21',
+        trackId: 'FAIXA_03',
+        syllabus: '2.3 — Abordagem "De Fora para Dentro" vs. "De Dentro para Fora"',
+        bookRef: 'Livro CDS: Seção 4.1.3.2 / 4.3.1.2 (Fluxos Orientados ao Valor)',
+        stem: 'Uma organização pretende melhorar a qualidade do suporte de seus serviços. Ela reconhece que algumas maneiras de trabalhar não são focadas na criação de valor.\nQual das alternativas abaixo é exemplo de uma prática de trabalho que a organização deve INTERROMPER?',
+        options: [
+          'Discutir requisitos e expectativas de disponibilidade de serviço com clientes para determinar categorias de priorização de incidente',
+          'Conduzir uma pesquisa para coletar feedback de usuários sobre como eles desejam a aparência da interface do portal de autoatendimento',
+          'Engajar-se com consumidores para entender se o modelo de suporte de serviço será adequado para a finalidade seguindo uma reestrutura organizacional planejada',
+          'Usar a resposta e corrigir os tempos do fornecedor de hardware da organização para acelerar os tempos de resolução de incidente para os clientes'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Definir metas de atendimento ao cliente com base apenas nos tempos técnicos internos de um fornecedor de hardware é uma abordagem "de dentro para fora" (orientada ao fornecedor), em vez de partir das necessidades de negócio do cliente (Ref. 4.3.1.2).'
+      },
+      {
+        id: 'SIM2_Q22',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 22',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.b — Gerenciamento de Incidente',
+        bookRef: 'Guia de Prática: Gerenciamento de Incidente (Seção 2.1)',
+        stem: 'Um serviço usa muitos servidores diferentes e pode continuar operando quando alguns deles falharem. Houve falha em um servidor, sem impacto sobre os serviços, e um técnico está trabalhando para restaurar o servidor para operações normais.\nComo o técnico deve documentar o trabalho que está fazendo?',
+        options: [
+          'Registrar um incidente, pois houve falha no servidor e ele precisa ser restaurado',
+          'Registrar uma mudança, pois pode ser necessário trocar uma peça para corrigir o servidor',
+          'Manter registros com a equipe de suporte, que não precisam ser anotados em uma ferramenta central',
+          'Registrar um problema, pois a causa do incidente não é conhecida e precisa ser investigada'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. "A prática de gerenciamento de incidente inclui a restauração da operação normal dos serviços e recursos, mesmo quando a falha ou desvio deles não é visível para os consumidores do serviço." (Ref. 2.1 Guia Gerenciamento de Incidente).'
+      },
+      {
+        id: 'SIM2_Q23',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 23',
+        trackId: 'FAIXA_01',
+        syllabus: '1.3.c — Medição Qualitativa e Quantitativa',
+        bookRef: 'Livro CDS: Seção 2.2.5.1 (Equilíbrio de Métricas)',
+        stem: 'Uma organização mede o desempenho da sua equipe da central de serviço pelo número de incidentes que ela resolve e pelo tempo médio levado para resolver os incidentes.\nQual é a MELHOR medição adicional para a equipe da central de serviço?',
+        options: [
+          'O número médio de horas trabalhadas por mês por cada membro da equipe',
+          'O tempo médio necessário para a organização de TI detectar que um incidente ocorreu',
+          'A qualidade de registros de incidente concluídos por cada membro da equipe',
+          'A porcentagem de usuários que preenche as pesquisas de satisfação emitidas pela central de serviço'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Como a organização já possui duas métricas puramente quantitativas (volume e tempo médio), deve equilibrá-las incluindo uma métrica qualitativa sob controle do colaborador, como a qualidade da documentação dos registros (Ref. 2.2.5.1).'
+      },
+      {
+        id: 'SIM2_Q24',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 24',
+        trackId: 'FAIXA_05',
+        syllabus: '1.2 — Shift-Left',
+        bookRef: 'Livro CDS: Seção 5.1.5 (Desenho de Fluxo e Shift-Left)',
+        stem: 'Qual das alternativas abaixo faz parte da aplicação da abordagem "shift-left"?',
+        options: [
+          'Identificar oportunidades para reduzir testes',
+          'Mover tarefas de detecção de defeitos para o fim do ciclo de vida',
+          'Mesclar tarefas altamente interdependentes',
+          'Reduzir as habilidades e o conhecimento exigidos'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. O princípio de desenho associado ao shift-left estabelece que tarefas altamente interdependentes devem ser combinadas/mescladas em vez de executadas como uma sequência fragmentada de repasses especializados (Ref. 5.1.5).'
+      },
+      {
+        id: 'SIM2_Q25',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 25',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.c — Gerenciamento de Implantação (Modelos)',
+        bookRef: 'Guia de Prática: Gerenciamento de Implantação (Seção 2.4.1)',
+        stem: 'Uma organização deseja garantir que seus fornecedores cumpram as responsabilidades definidas em seus contratos à medida que entregam, preparam e instalam o equipamento de TI em um novo edifício. Isso inclui garantir que o status do equipamento e toda a documentação relacionada sejam capturados no sistema de gerenciamento de configuração da organização.\nO que MAIS ajudaria os fornecedores a cumprir suas responsabilidades?',
+        options: [
+          'Modelos de implantação',
+          'Automação robótica de processos (RPA - robotic process automation)',
+          'Integração contínua',
+          'Método MOSCOW'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. "Os modelos de implantação definem o fluxo da implantação pelos ambientes controlados, as responsabilidades das partes envolvidas, os gatilhos para implantação e as interações com outras práticas (como gerenciamento de configuração)." (Ref. 2.4.1 Guia Gerenciamento de Implantação).'
+      },
+      {
+        id: 'SIM2_Q26',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 26',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.f — Habilitação de Mudança em Ambientes Modernos',
+        bookRef: 'Guia de Prática: Habilitação de Mudança (Seção 2.2.1 e 2.2.3)',
+        stem: 'Uma organização passou por muitas mudanças em seus ambientes de TI; por exemplo, alguns serviços foram transferidos para a nuvem pública e outros serviços foram implementados e modificados pelos pipelines automatizados. A organização está preocupada sobre como a prática de "habilitação de mudança" deve ser operada para os novos serviços.\nQual é a MELHOR abordagem a ser usada?',
+        options: [
+          'Adotar uma abordagem centralizada para habilitação de mudança, garantindo que todas as mudanças sejam avaliadas e autorizadas da mesma maneira',
+          'Permitir que as equipes em cada ambiente decidam como as mudanças serão habilitadas, de acordo com a tecnologia e práticas locais em uso',
+          'Considerar como as abordagens para habilitação de mudança precisarão variar para os diferentes tipos de ambiente',
+          'Adaptar o escopo da prática de "habilitação de mudança" para que ela seja limitada a mudanças não automatizadas, o que requer mais supervisão'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. A prática de Habilitação de Mudança deve equilibrar efetividade, rendimento e controle de risco adaptando seus mecanismos de avaliação e autorização aos diferentes contextos e ambientes (ex: pipelines automatizados vs. infraestrutura legada) (Ref. 2.2.1).'
+      },
+      {
+        id: 'SIM2_Q27',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 27',
+        trackId: 'FAIXA_05',
+        syllabus: '1.2 — Shift-Left com Parceiros e Provas de Conceito',
+        bookRef: 'Livro CDS: Seção 5.1.5 (Shift-Left)',
+        stem: 'Uma organização está trabalhando com seus parceiros para desenvolver uma prova de conceito para um novo serviço. A prova de conceito permitirá que a organização colete feedback rapidamente do cliente e verifique os requisitos do cliente.\nQual conceito está sendo aplicado?',
+        options: [
+          'Machine learning (aprendizado de máquina)',
+          'Planejamento da força de trabalho',
+          'Integração e compartilhamento de dados',
+          'Shift-left'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Envolver parceiros e clientes cedo por meio de provas de conceito e testes antecipados de requisitos é uma aplicação direta do shift-left para validar hipóteses no início do ciclo de vida (Ref. 5.1.5).'
+      },
+      {
+        id: 'SIM2_Q28',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 28',
+        trackId: 'FAIXA_04',
+        syllabus: '2.3 — Fluxos de Valor (Restauração de Serviço)',
+        bookRef: 'Livro CDS: Seção 4.1.2 e 4.1.4 (Documentando Fluxos de Valor)',
+        stem: 'Uma organização está documentando fluxos de valor pela primeira vez.\nComo a organização deve elaborar um fluxo de valor para a resolução de um incidente que afeta os usuários?',
+        options: [
+          'Começar com a detecção de incidente e trabalhar pelas etapas até a restauração do serviço',
+          'Começar com as ferramentas de monitoração e trabalhar em outras ferramentas para diagnóstico e recuperação até que o incidente seja corrigido',
+          'Começar com a função da central de serviço e trabalhar com as outras equipes de suporte até que o usuário esteja satisfeito',
+          'Começar com a iniciação da prática de gerenciamento de incidente e trabalhar pelas atividades até o fechamento do incidente'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Um fluxo de valor documenta as etapas de ponta a ponta necessárias para percorrer a cadeia de valor desde a demanda/detecção inicial até a restauração efetiva do valor/serviço ao usuário (Ref. 4.1.4 / 4.1.2).'
+      },
+      {
+        id: 'SIM2_Q29',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 29',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.b — Priorização WSJF (Weighted Shortest Job First)',
+        bookRef: 'Livro CDS: Seção 5.1.3 (Método WSJF)',
+        stem: 'Uma equipe de suporte usa o método de trabalho mais curto ponderado primeiro (WSJF) para priorizar seu trabalho.\nEm qual tarefa ela deve trabalhar em seguida?',
+        options: [
+          'Tarefa 1: custo de atraso = $50 por hora, tempo para conclusão = 1 hora',
+          'Tarefa 2: custo de atraso = $50 por hora, tempo para conclusão = 2 horas',
+          'Tarefa 3: custo de atraso = £100 por hora, tempo para conclusão = 1 hora',
+          'Tarefa 4: custo de atraso = £100 por hora, tempo para conclusão = 2 horas'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. No método WSJF (Custo de Atraso ÷ Duração), a Tarefa 3 possui a maior pontuação (100 ÷ 1 = 100), combinando o maior custo de atraso com o menor tempo de conclusão (Ref. 5.1.3).'
+      },
+      {
+        id: 'SIM2_Q30',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 30',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.e — Validação e Teste de Serviço',
+        bookRef: 'Guia de Prática: Validação e Teste de Serviço (Seção 2.4.1)',
+        stem: 'Uma organização está desenvolvendo um fluxo de valor para manter e aprimorar um serviço e está planejando o envolvimento da prática de "validação e teste de serviço". É essencial que as atualizações não afetem a confiabilidade do serviço. Os testes funcionais serão incluídos em todas as fases do teste e eles já foram adicionados ao plano.\nQual atividade de "validação e teste de serviço" está faltando neste plano?',
+        options: [
+          'Garantir que os requisitos sejam totalmente entendidos',
+          'Selecionar uma abordagem de desenvolvimento de software durante o teste não funcional',
+          'Testar novos recursos exigidos pelos consumidores de serviço durante o teste de aceitação',
+          'Garantir que o sistema ainda funcione conforme esperado após as mudanças'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. A validação do serviço começa antes da execução dos testes para garantir que todos os requisitos de utilidade e garantia sejam plenamente capturados e entendidos (Ref. 2.4.1 Guia Validação e Teste de Serviço).'
+      },
+      {
+        id: 'SIM2_Q31',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 31',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.d — Gerenciamento de Conhecimento (Modelo SECI)',
+        bookRef: 'Guia de Prática: Gerenciamento de Conhecimento (Seção 2.2.4)',
+        stem: 'Uma organização tem uma grande população de colaboradores que estão próximos de se aposentar. A organização está preocupada com o fato de que a experiência desses colaboradores será perdida quando eles deixarem a organização.\nNo contexto do modelo de socialização, externalização, combinação, internalização (SECI), quais são as DUAS abordagens que essa organização deve usar?\n1. Converter o conhecimento tácito dos colaboradores em conhecimento explícito\n2. Garantir que as soluções do fornecedor estejam disponíveis como artigos de conhecimento\n3. Converter o conhecimento explícito dos colaboradores em conhecimento tácito\n4. Transferir o conhecimento explícito dos colaboradores para outras pessoas da organização',
+        options: [
+          '1 e 2',
+          '2 e 3',
+          '3 e 4',
+          '1 e 4'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D (1 e 4). No modelo SECI, para reter a experiência de quem vai sair, é necessário externalizar o conhecimento tácito em explícito (1) e disseminar/transferir esse conhecimento explícito para outros colaboradores da organização (4) (Ref. 2.2.4 Guia Gerenciamento de Conhecimento).'
+      },
+      {
+        id: 'SIM2_Q32',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 32',
+        trackId: 'FAIXA_07',
+        syllabus: '2.4.c — Gerenciamento de Problema',
+        bookRef: 'Livro CDS: Seção 4.2.2.3 (Contribuição do Gerenciamento de Problema)',
+        stem: 'Qual das alternativas abaixo é um exemplo de como a prática de "gerenciamento de problema" contribui para um fluxo de valor do suporte ao usuário?',
+        options: [
+          'Analisar os detalhes de incidentes encerrados após uma liberação principal para entender os sintomas',
+          'Atualizar os registros de conhecimento após identificação da causa de um incidente de rede',
+          'Avaliar o impacto da decisão para adicionar scripts de diagnóstico automatizado a um serviço de gerenciamento de relacionamento com o cliente',
+          'Escrever código para corrigir um erro em um aplicativo que faz parte de um serviço essencial aos negócios'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. Na etapa de melhoria pós-restauração do fluxo de suporte ao usuário, o Gerenciamento de Problema analisa detalhes e sintomas de incidentes encerrados para investigar causas raiz e mitigar recorrências (Ref. 4.2.2.3).'
+      },
+      {
+        id: 'SIM2_Q33',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 33',
+        trackId: 'FAIXA_05',
+        syllabus: '3.1.a — Gerenciamento de Demanda e Filas',
+        bookRef: 'Livro CDS: Seção 5.1.2 (Gerenciamento de Demanda)',
+        stem: 'Um departamento de TI limitou a equipe disponível para atender às requisições de serviço. A equipe adicional não está disponível, e a organização deseja implementar uma solução de curto prazo para gerenciar a demanda durante os períodos mais movimentados.\nQual é o MELHOR método que pode ser usado para gerenciar a demanda?',
+        options: [
+          'Criar um novo portal de autoatendimento para permitir que os usuários registrem e monitorem as requisições de serviço',
+          'Concordar que as solicitações recebidas após às 13:00 não serão processadas até o dia seguinte',
+          'Aumentar as cobranças ao gerenciamento sênior para fornecer um "serviço gold" para requisições de serviço',
+          'Empregar prestadores de serviço para lidar com a carga de trabalho extra de requisição de serviço em períodos mais movimentados'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Como não há equipe extra e precisa-se de uma medida imediata de curto prazo, limitar/suavizar a entrada de demanda acordando janelas de corte de processamento com as partes interessadas controla a variação da fila (Ref. 5.1.2).'
+      },
+      {
+        id: 'SIM2_Q34',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 34',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.g — Comunicações Positivas',
+        bookRef: 'Livro CDS: Seção 2.3.7 (Comunicações Positivas)',
+        stem: 'Qual das alternativas está focada na escuta e no reconhecimento de clientes e de suas necessidades?',
+        options: [
+          'Comunicações positivas',
+          'Shift-left',
+          'Modelo de informação',
+          'CI/CD'
+        ],
+        correctIndex: 0,
+        rationale: 'Correta: A. As comunicações positivas baseiam-se na escuta ativa, empatia e reconhecimento das necessidades intelectuais e emocionais de clientes e colegas (Ref. 2.3.7).'
+      },
+      {
+        id: 'SIM2_Q35',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 35',
+        trackId: 'FAIXA_07',
+        syllabus: '2.2.b — Desenvolvimento e Gerenciamento de Software',
+        bookRef: 'Guia de Prática: Desenvolvimento e Gerenciamento de Software (Seção 2.4.1)',
+        stem: 'Uma organização financeira está desenvolvendo um novo aplicativo móvel. Há muitas partes interessadas que não podem concordar sobre quais recursos são necessários.\nQual abordagem de desenvolvimento é MAIS apropriada para essa situação?',
+        options: [
+          'Cascata',
+          'Tempo definido (timebox)',
+          'Iterativo linear',
+          'Experimentação paralela'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. "A experimentação paralela pode fornecer ao proprietário do produto protótipos que ajudem a formular os requisitos quando estes são ambíguos ou até mesmo desarticulados entre diferentes partes interessadas." (Ref. 2.4.1 Guia Desenvolvimento e Gerenciamento de Software).'
+      },
+      {
+        id: 'SIM2_Q36',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 36',
+        trackId: 'FAIXA_01',
+        syllabus: '1.1.d — Cultura de Equipe',
+        bookRef: 'Livro CDS: Seção 2.3.3.1 (Propósito e Papéis na Equipe)',
+        stem: 'Qual das alternativas abaixo ajudará a criar uma boa cultura de equipe?',
+        options: [
+          'Minimizar o número de reuniões da equipe para aumentar o foco na produtividade individual nas áreas do especialista',
+          'Desencorajar equipes informais para garantir que as metas organizacionais compartilhadas sejam atendidas',
+          'Garantir que os membros da equipe entendam seus papéis e como eles se ajustam aos objetivos da organização',
+          'Focar na criação da especialização do membro da equipe para minimizar a confusão sobre papéis interfuncionais'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. Os membros da equipe precisam entender claramente suas responsabilidades e como suas contribuições se conectam à visão e aos objetivos gerais da organização, gerando senso de propósito e pertencimento (Ref. 2.3.3.1).'
+      },
+      {
+        id: 'SIM2_Q37',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 37',
+        trackId: 'FAIXA_04',
+        syllabus: '2.3 — Etapas de Criação de Fluxo de Valor',
+        bookRef: 'Livro CDS: Seção 4.1.4 (Passos para Mapear Fluxo de Valor)',
+        stem: 'Uma organização está desenhando um fluxo de valor para a restauração do serviço em produção para um usuário. Há uma concordância de que o fluxo de valor será iniciado por uma solicitação de um usuário, e as etapas da restauração do serviço foram documentadas.\nO que deve ser feito em seguida?',
+        options: [
+          'Concordar com os tipos de incidente que serão escalados para o suporte da segunda linha',
+          'Identificar as práticas que são necessárias para restaurar o serviço',
+          'Definir o caso de uso que descreve a demanda para resolução de incidente',
+          'Identificar as iniciativas da cadeia de valor relacionadas às etapas do fluxo de valor'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Segundo os passos da Seção 4.1.4: (1) Definir caso de uso, (2) Documentar etapas da demanda ao valor, (3) Mapear essas etapas às atividades da cadeia de valor de serviço, (4) Detalhar ações/tarefas e (5) Identificar práticas.'
+      },
+      {
+        id: 'SIM2_Q38',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 38',
+        trackId: 'FAIXA_01',
+        syllabus: '1.3.b — Planejamento da Força de Trabalho',
+        bookRef: 'Livro CDS: Seção 2.2.3 (Estratégia de Força de Trabalho)',
+        stem: 'Um provedor de serviço está planejando fornecer a usuários externos um novo conjunto de serviços de hospedagem baseados em nuvem. O provedor de serviço está desenvolvendo uma estratégia de planejamento da força de trabalho e já identificou:\n• as tecnologias emergentes necessárias aos serviços de hospedagem\n• as mudanças necessárias organizacionais e na liderança\nQue outra consideração deve ser incluída na estratégia?',
+        options: [
+          'Desenhar os componentes da infraestrutura necessários para o serviço de hospedagem e identificar possíveis fornecedores',
+          'Planejar uma nova estrutura da equipe e apontar os gerentes com conhecimento e experiência de serviços de hospedagem',
+          'Identificar as habilidades e o conhecimento dos usuários potenciais do serviço de nuvem e planejar sessões de treinamento',
+          'Criar perfis de papel para a nova equipe, incluindo habilidades e conhecimento necessários para habilitar o recrutamento'
+        ],
+        correctIndex: 3,
+        rationale: 'Correta: D. Uma estratégia completa de planejamento da força de trabalho identifica os papéis, qualificações, habilidades, atitudes e conhecimentos necessários para recrutar e desenvolver a equipe (Ref. 2.2.3).'
+      },
+      {
+        id: 'SIM2_Q39',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 39',
+        trackId: 'FAIXA_02',
+        syllabus: '1.4.e — Automação Robótica de Processos (RPA)',
+        bookRef: 'Livro CDS: Seção 3.4.1 (Aplicação da RPA)',
+        stem: 'Qual conceito ajuda na automação de processos que são repetitivos, de alto volume e se baseiam em regras simples de tomada de decisão?',
+        options: [
+          'CI/CD',
+          'Integração e compartilhamento de dados',
+          'Automação robótica de processos (RPA - robotic process automation)',
+          'Medição baseada nos efeitos e relatórios'
+        ],
+        correctIndex: 2,
+        rationale: 'Correta: C. A RPA gera maiores benefícios em processos repetitivos, de alto volume, propensos a erros manuais e baseados em regras estruturadas sem decisões complexas (Ref. 3.4.1).'
+      },
+      {
+        id: 'SIM2_Q40',
+        simulado: 2,
+        source: 'SIM2',
+        displayLabel: 'Simulado 2 — Questão 40',
+        trackId: 'FAIXA_02',
+        syllabus: '1.4.h — Modelo de Informação',
+        bookRef: 'Livro CDS: Seção 3.8 (Valor de um Modelo de Informação)',
+        stem: 'Como um modelo de informação fornece valor a uma organização?',
+        options: [
+          'Ao automatizar tarefas repetitivas e rotineiras',
+          'Ao criar um entendimento compartilhado de como os dados são criados e usados pela organização',
+          'Ao reduzir linhas de relatório dentro de uma organização',
+          'Ao criar um entendimento de quão bem a organização está atendendo às necessidades da equipe'
+        ],
+        correctIndex: 1,
+        rationale: 'Correta: B. Um modelo de informação cria uma compreensão compartilhada dos sistemas, informações, terminologia e estrutura da organização, habilitando a integração de tecnologias e decisões informadas (Ref. 3.8).'
+      }
+    ];
+
+    // =========================================================================
+    // 3. ARMAZENAMENTO DE ÁUDIOS EM INDEXEDDB (FUNCIONA OFFLINE & NO CELULAR)
+    // =========================================================================
+    const DB_NAME = 'itil4_cds_audio_db';
+    const DB_STORE = 'audio_files';
+    const DB_VERSION = 1;
+
+    const memoryAudioUrls = {};
+    const storedTrackMeta = {};
+
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveAudioFileToDB(trackId, file) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        const store = tx.objectStore(DB_STORE);
+        const record = {
+          blob: file,
+          fileName: file.name,
+          mimeType: file.type || 'audio/mpeg',
+          size: file.size,
+          updatedAt: Date.now()
+        };
+        const req = store.put(record, trackId);
+        req.onsuccess = () => {
+          if (memoryAudioUrls[trackId]) {
+            URL.revokeObjectURL(memoryAudioUrls[trackId]);
+          }
+          memoryAudioUrls[trackId] = URL.createObjectURL(file);
+          storedTrackMeta[trackId] = { fileName: file.name, size: file.size };
+          updateAudioBadgeCount();
+          resolve(memoryAudioUrls[trackId]);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteAudioFileFromDB(trackId) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        const store = tx.objectStore(DB_STORE);
+        const req = store.delete(trackId);
+        req.onsuccess = () => {
+          if (memoryAudioUrls[trackId]) {
+            URL.revokeObjectURL(memoryAudioUrls[trackId]);
+            delete memoryAudioUrls[trackId];
+          }
+          delete storedTrackMeta[trackId];
+          updateAudioBadgeCount();
+          resolve();
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadAllSavedAudioMetadata() {
+      try {
+        const db = await openAudioDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const store = tx.objectStore(DB_STORE);
+          const keysReq = store.getAllKeys();
+          keysReq.onsuccess = async () => {
+            const keys = keysReq.result || [];
+            for (const key of keys) {
+              const itemReq = store.get(key);
+              await new Promise((res) => {
+                itemReq.onsuccess = () => {
+                  const rec = itemReq.result;
+                  if (rec && rec.blob) {
+                    memoryAudioUrls[key] = URL.createObjectURL(rec.blob);
+                    storedTrackMeta[key] = { fileName: rec.fileName, size: rec.size };
+                  }
+                  res();
+                };
+                itemReq.onerror = () => res();
+              });
+            }
+            updateAudioBadgeCount();
+            resolve();
+          };
+          keysReq.onerror = () => resolve();
+        });
+      } catch (err) {
+        console.warn('IndexedDB indisponível:', err);
+      }
+    }
+
+    function getTrackPlayableSrc(trackId) {
+      if (memoryAudioUrls[trackId]) {
+        return { src: memoryAudioUrls[trackId], isUploaded: true };
+      }
+      const track = AUDIO_TRACKS[trackId];
+      return { src: `./audios/${track.fileName}`, isUploaded: false };
+    }
+
+    function updateAudioBadgeCount() {
+      const count = Object.keys(storedTrackMeta).length;
+      const badge = document.getElementById('audio-count-badge');
+      if (badge) {
+        badge.textContent = `${count}/7`;
+        if (count === 7) {
+          badge.classList.remove('bg-indigo-600');
+          badge.classList.add('bg-emerald-600');
+        } else {
+          badge.classList.remove('bg-emerald-600');
+          badge.classList.add('bg-indigo-600');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. ESTADO DO APLICATIVO & PERSISTÊNCIA (LOCALSTORAGE v2 - 80 QUESTÕES)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      ANSWERED: 'itil4_cds_answered_ids_v2',
+      MISSED: 'itil4_cds_missed_ids_v2',
+      ACTIVE_SESSION: 'itil4_cds_active_session_v2',
+      THEME: 'itil4_cds_theme'
+    };
+
+    let appState = {
+      selectedSource: 'ALL',
+      selectedCount: 10,
+      answeredIds: new Set(),
+      missedIds: new Set(),
+      session: null,
+      globalSpeed: 1.0,
+      timerInterval: null
+    };
+
+    function loadPersistedState() {
+      try {
+        const ans = JSON.parse(localStorage.getItem(STORAGE_KEYS.ANSWERED) || '[]');
+        const mis = JSON.parse(localStorage.getItem(STORAGE_KEYS.MISSED) || '[]');
+        const validIds = new Set(QUESTIONS_BANK.map((q) => q.id));
+        appState.answeredIds = new Set(ans.filter((id) => validIds.has(id)));
+        appState.missedIds = new Set(mis.filter((id) => validIds.has(id)));
+      } catch (e) {
+        appState.answeredIds = new Set();
+        appState.missedIds = new Set();
+      }
+    }
+
+    function savePersistedStats() {
+      localStorage.setItem(STORAGE_KEYS.ANSWERED, JSON.stringify([...appState.answeredIds]));
+      localStorage.setItem(STORAGE_KEYS.MISSED, JSON.stringify([...appState.missedIds]));
+    }
+
+    function saveActiveSession() {
+      if (appState.session) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(appState.session));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVEGAÇÃO, TEMA E CONTROLES DA TELA INICIAL
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    function showView(viewId) {
+      ['view-home', 'view-quiz', 'view-results'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      stopSessionTimer();
+      pauseInlineAudio();
+      updateHomeDashboard();
+      showView('view-home');
+    }
+
+    function selectSource(src) {
+      appState.selectedSource = src;
+      document.querySelectorAll('.source-btn').forEach((btn) => {
+        const active = btn.dataset.source === src;
+        btn.className = active
+          ? 'source-btn text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 transition'
+          : 'source-btn text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
+      });
+    }
+
+    function selectCount(cnt) {
+      appState.selectedCount = cnt;
+      document.querySelectorAll('.count-btn').forEach((btn) => {
+        const active = String(btn.dataset.count) === String(cnt);
+        btn.className = active
+          ? 'count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border-2 border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 transition'
+          : 'count-btn px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
+      });
+    }
+
+    function updateHomeDashboard() {
+      const total = QUESTIONS_BANK.length; // 80
+      const answeredCount = appState.answeredIds.size;
+      const remaining = Math.max(0, total - answeredCount);
+      const missedCount = appState.missedIds.size;
+
+      const sim1Unseen = QUESTIONS_BANK.filter((q) => q.source === 'SIM1' && !appState.answeredIds.has(q.id)).length;
+      const sim2Unseen = QUESTIONS_BANK.filter((q) => q.source === 'SIM2' && !appState.answeredIds.has(q.id)).length;
+
+      document.getElementById('stat-total-bank').textContent = total;
+      document.getElementById('stat-answered').textContent = answeredCount;
+      document.getElementById('stat-remaining').textContent = `(${remaining} inéditas)`;
+      document.getElementById('stat-missed').textContent = missedCount;
+      document.getElementById('btn-missed-count').textContent = missedCount;
+
+      document.getElementById('badge-unseen-ALL').textContent = `${remaining} inéditas de 80`;
+      document.getElementById('badge-unseen-SIM1').textContent = `${sim1Unseen} inéditas de 40`;
+      document.getElementById('badge-unseen-SIM2').textContent = `${sim2Unseen} inéditas de 40`;
+
+      const retryBtn = document.getElementById('btn-retry-missed');
+      retryBtn.disabled = missedCount === 0;
+
+      if (answeredCount > 0) {
+        const correctApprox = Math.max(0, answeredCount - missedCount);
+        const pct = Math.round((correctApprox / answeredCount) * 100);
+        document.getElementById('stat-accuracy').textContent = `${pct}%`;
+      } else {
+        document.getElementById('stat-accuracy').textContent = '—';
+      }
+
+      // Verificar sessão salva
+      const savedSessionRaw = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+      const banner = document.getElementById('resume-session-banner');
+      if (savedSessionRaw) {
+        try {
+          const parsed = JSON.parse(savedSessionRaw);
+          if (parsed && Array.isArray(parsed.queue) && parsed.currentIndex < parsed.queue.length) {
+            document.getElementById('resume-session-desc').textContent =
+              `Você estava na questão ${parsed.currentIndex + 1} de ${parsed.queue.length}. Deseja retomar?`;
+            banner.classList.remove('hidden');
+          } else {
+            banner.classList.add('hidden');
+          }
+        } catch {
+          banner.classList.add('hidden');
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function resumeSavedSession() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION));
+        if (parsed && parsed.queue && parsed.queue.length > 0) {
+          appState.session = parsed;
+          if (typeof appState.session.elapsedSeconds !== 'number') {
+            appState.session.elapsedSeconds = 0;
+          }
+          showView('view-quiz');
+          startSessionTimer();
+          renderCurrentQuestion();
+        }
+      } catch (e) {
+        discardSavedSession();
+      }
+    }
+
+    function discardSavedSession() {
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+      document.getElementById('resume-session-banner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. CRONÔMETRO DA SESSÃO & LÓGICA DE SORTEIO
+    // =========================================================================
+    function startSessionTimer() {
+      stopSessionTimer();
+      updateTimerDisplay();
+      appState.timerInterval = setInterval(() => {
+        if (appState.session) {
+          appState.session.elapsedSeconds = (appState.session.elapsedSeconds || 0) + 1;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function stopSessionTimer() {
+      if (appState.timerInterval) {
+        clearInterval(appState.timerInterval);
+        appState.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const badge = document.getElementById('quiz-timer-badge');
+      if (!badge || !appState.session) return;
+      const secs = appState.session.elapsedSeconds || 0;
+      const mins = Math.floor(secs / 60);
+      const remSecs = secs % 60;
+      badge.textContent = `${String(mins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(onlyMissed = false) {
+      let pool = [...QUESTIONS_BANK];
+
+      if (onlyMissed) {
+        pool = pool.filter((q) => appState.missedIds.has(q.id));
+        if (pool.length === 0) {
+          openInfoDialog('Sem Erros Pendentes', 'Você não possui questões erradas registradas para revisar.');
+          return;
+        }
+        pool = shuffleArray(pool);
+      } else {
+        if (appState.selectedSource !== 'ALL') {
+          pool = pool.filter((q) => q.source === appState.selectedSource);
+        }
+
+        const unanswered = shuffleArray(pool.filter((q) => !appState.answeredIds.has(q.id)));
+        const alreadyAnswered = shuffleArray(pool.filter((q) => appState.answeredIds.has(q.id)));
+
+        if (appState.selectedCount === 'UNSEEN') {
+          if (unanswered.length === 0) {
+            openInfoDialog(
+              'Todas as Questões Já Foram Respondidas!',
+              'Você já respondeu 100% das questões deste filtro. Escolha uma quantidade fixa (10, 20 ou 40) para praticar novamente ou clique em "Zerar Histórico" para reiniciar o ciclo.'
+            );
+            return;
+          }
+          pool = unanswered;
+        } else {
+          // Prioriza sempre as inéditas e completa com já respondidas apenas se necessário
+          pool = [...unanswered, ...alreadyAnswered].slice(0, Number(appState.selectedCount));
+        }
+      }
+
+      appState.session = {
+        queue: pool.map((q) => q.id),
+        currentIndex: 0,
+        answers: {},
+        selectedOption: null,
+        submitted: false,
+        elapsedSeconds: 0
+      };
+
+      saveActiveSession();
+      showView('view-quiz');
+      startSessionTimer();
+      renderCurrentQuestion();
+    }
+
+    function getCurrentQuestionObj() {
+      const qId = appState.session.queue[appState.session.currentIndex];
+      return QUESTIONS_BANK.find((q) => q.id === qId);
+    }
+
+    function renderCurrentQuestion() {
+      pauseInlineAudio();
+      const s = appState.session;
+      const q = getCurrentQuestionObj();
+      const total = s.queue.length;
+      const idx = s.currentIndex;
+
+      document.getElementById('quiz-progress-label').textContent = `Questão ${idx + 1} de ${total}`;
+      document.getElementById('quiz-source-badge').textContent = q.displayLabel;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+
+      const ansValues = Object.values(s.answers);
+      document.getElementById('quiz-live-correct').textContent = ansValues.filter((a) => a.isCorrect).length;
+      document.getElementById('quiz-live-wrong').textContent = ansValues.filter((a) => !a.isCorrect).length;
+
+      document.getElementById('question-stem').textContent = q.stem;
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = s.submitted;
+
+        let baseClass =
+          'w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 text-sm sm:text-base ';
+
+        if (!s.submitted) {
+          if (s.selectedOption === i) {
+            baseClass += 'border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 text-slate-900 dark:text-white font-medium';
+          } else {
+            baseClass += 'border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-700 dark:text-slate-200';
+          }
+        } else {
+          if (i === q.correctIndex) {
+            baseClass += 'border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 font-semibold';
+          } else if (i === s.selectedOption && i !== q.correctIndex) {
+            baseClass += 'border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100';
+          } else {
+            baseClass += 'border-slate-200/70 dark:border-slate-800/70 opacity-60 text-slate-600 dark:text-slate-400';
+          }
+        }
+
+        btn.className = baseClass;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+            s.submitted && i === q.correctIndex
+              ? 'bg-emerald-600 text-white'
+              : s.submitted && i === s.selectedOption
+              ? 'bg-rose-600 text-white'
+              : s.selectedOption === i
+              ? 'bg-indigo-600 text-white'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+          }">${letters[i]}</span>
+          <span class="flex-1 pt-0.5 leading-snug">${optText}</span>
+        `;
+
+        if (!s.submitted) {
+          btn.onclick = () => {
+            appState.session.selectedOption = i;
+            renderCurrentQuestion();
+          };
+        }
+        container.appendChild(btn);
+      });
+
+      const confirmBar = document.getElementById('confirm-bar');
+      const confirmBtn = document.getElementById('btn-confirm-answer');
+      const feedbackPanel = document.getElementById('feedback-panel');
+
+      if (!s.submitted) {
+        confirmBar.classList.remove('hidden');
+        confirmBtn.disabled = s.selectedOption === null;
+        feedbackPanel.classList.add('hidden');
+      } else {
+        confirmBar.classList.add('hidden');
+        feedbackPanel.classList.remove('hidden');
+        renderFeedbackAndAudio(q, s.selectedOption === q.correctIndex);
+      }
+
+      document.getElementById('btn-next-question').querySelector('span').textContent =
+        idx === total - 1 ? 'Finalizar e Ver Análise de Lacunas' : 'Próxima Questão';
+    }
+
+    function submitAnswer() {
+      const s = appState.session;
+      if (s.selectedOption === null || s.submitted) return;
+
+      const q = getCurrentQuestionObj();
+      const isCorrect = s.selectedOption === q.correctIndex;
+
+      s.submitted = true;
+      s.answers[q.id] = {
+        selectedIndex: s.selectedOption,
+        isCorrect
+      };
+
+      appState.answeredIds.add(q.id);
+      if (isCorrect) {
+        appState.missedIds.delete(q.id);
+      } else {
+        appState.missedIds.add(q.id);
+      }
+
+      savePersistedStats();
+      saveActiveSession();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 7. FEEDBACK IMEDIATO + PLAYER DE ÁUDIO EMBUTIDO CONTEXTUAL
+    // =========================================================================
+    function renderFeedbackAndAudio(question, isCorrect) {
+      const statusBox = document.getElementById('feedback-status-box');
+      const iconBox = document.getElementById('feedback-icon');
+      const titleEl = document.getElementById('feedback-title');
+      const rationaleEl = document.getElementById('feedback-rationale');
+
+      if (isCorrect) {
+        statusBox.className = 'p-4 rounded-xl flex items-start gap-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-100';
+        iconBox.innerHTML = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+        titleEl.textContent = 'Resposta Correta!';
+      } else {
+        statusBox.className = 'p-4 rounded-xl flex items-start gap-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-100';
+        iconBox.innerHTML = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+        titleEl.textContent = 'Resposta Incorreta — Revise o Conceito Abaixo';
+      }
+
+      rationaleEl.textContent = question.rationale;
+      document.getElementById('feedback-syllabus').textContent = question.syllabus;
+      document.getElementById('feedback-book-ref').textContent = question.bookRef;
+
+      const track = AUDIO_TRACKS[question.trackId];
+      const audioCard = document.getElementById('inline-audio-card');
+      const badgeEl = document.getElementById('inline-audio-badge');
+      const fileStatusEl = document.getElementById('inline-audio-file-status');
+      const uploadPrompt = document.getElementById('inline-audio-upload-prompt');
+      const audioEl = document.getElementById('inline-audio-element');
+
+      document.getElementById('inline-audio-title').textContent = track.shortTitle;
+      document.getElementById('inline-audio-chapters').textContent = track.chapters;
+
+      if (!isCorrect) {
+        audioCard.className = 'rounded-2xl p-4 sm:p-5 border-2 border-amber-400 dark:border-amber-500/80 bg-amber-50/60 dark:bg-amber-950/30 transition-all shadow-sm';
+        badgeEl.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-amber-500 text-white';
+        badgeEl.textContent = 'Revisão em Áudio Recomendada (Erro)';
+      } else {
+        audioCard.className = 'rounded-2xl p-4 sm:p-5 border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/20 transition-all';
+        badgeEl.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide bg-indigo-600 text-white';
+        badgeEl.textContent = 'Aprofundamento em Áudio';
+      }
+
+      const playable = getTrackPlayableSrc(track.id);
+      if (playable.isUploaded) {
+        fileStatusEl.textContent = `• Arquivo carregado (${storedTrackMeta[track.id].fileName})`;
+        fileStatusEl.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
+        uploadPrompt.classList.add('hidden');
+      } else {
+        fileStatusEl.textContent = `• Buscando ./audios/${track.fileName} ou anexe o MP3`;
+        fileStatusEl.className = 'text-[11px] font-medium text-slate-500 dark:text-slate-400';
+        uploadPrompt.classList.remove('hidden');
+      }
+
+      audioEl.src = playable.src;
+      audioEl.load();
+    }
+
+    async function handleQuickInlineUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const q = getCurrentQuestionObj();
+      await saveAudioFileToDB(q.trackId, file);
+      renderFeedbackAndAudio(q, appState.session.selectedOption === q.correctIndex);
+    }
+
+    function pauseInlineAudio() {
+      const audioEl = document.getElementById('inline-audio-element');
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+    }
+
+    function skipInlineAudio(seconds) {
+      const audioEl = document.getElementById('inline-audio-element');
+      if (audioEl && !isNaN(audioEl.duration)) {
+        audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, audioEl.currentTime + seconds));
+      }
+    }
+
+    function setInlinePlaybackRate(rate) {
+      const audioEl = document.getElementById('inline-audio-element');
+      if (audioEl) {
+        audioEl.playbackRate = rate;
+      }
+      document.querySelectorAll('.speed-btn-inline').forEach((btn) => {
+        const active = parseFloat(btn.textContent) === rate;
+        btn.className = active
+          ? 'speed-btn-inline px-2 py-1 rounded-lg bg-indigo-600 text-white font-bold'
+          : 'speed-btn-inline px-2 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold';
+      });
+    }
+
+    function nextQuestion() {
+      pauseInlineAudio();
+      const s = appState.session;
+      if (s.currentIndex < s.queue.length - 1) {
+        s.currentIndex++;
+        s.selectedOption = null;
+        s.submitted = false;
+        saveActiveSession();
+        renderCurrentQuestion();
+      } else {
+        finishQuizSession();
+      }
+    }
+
+    function exitQuizToHome() {
+      stopSessionTimer();
+      pauseInlineAudio();
+      saveActiveSession();
+      goHome();
+    }
+
+    // =========================================================================
+    // 8. RELATÓRIO FINAL & ANÁLISE DE LACUNAS COM PLAYER PERSISTENTE
+    // =========================================================================
+    let lastFinishedSession = null;
+
+    function finishQuizSession() {
+      stopSessionTimer();
+      lastFinishedSession = JSON.parse(JSON.stringify(appState.session));
+      appState.session = null;
+      saveActiveSession();
+
+      const queueIds = lastFinishedSession.queue;
+      const answers = lastFinishedSession.answers;
+      let correctCount = 0;
+      const missedQuestions = [];
+
+      queueIds.forEach((id) => {
+        const q = QUESTIONS_BANK.find((item) => item.id === id);
+        const ans = answers[id];
+        if (ans && ans.isCorrect) {
+          correctCount++;
+        } else {
+          missedQuestions.push({ question: q, userAnswerIndex: ans ? ans.selectedIndex : -1 });
+        }
+      });
+
+      const total = queueIds.length;
+      const wrongCount = total - correctCount;
+      const percent = Math.round((correctCount / total) * 100);
+      const passed = percent >= 70;
+
+      const badge = document.getElementById('result-badge');
+      badge.className = passed
+        ? 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+        : 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300';
+      badge.textContent = passed ? 'Acima da Nota de Corte (≥ 70%)' : 'Abaixo da Nota de Corte (< 70%)';
+
+      document.getElementById('result-headline').textContent = `Você acertou ${correctCount} de ${total} questões (${percent}%)`;
+      document.getElementById('result-percent').textContent = `${percent}%`;
+      document.getElementById('result-correct').textContent = correctCount;
+      document.getElementById('result-wrong').textContent = wrongCount;
+
+      const retryErrBtn = document.getElementById('btn-results-retry-errors');
+      retryErrBtn.classList.toggle('hidden', missedQuestions.length === 0);
+
+      const gapSection = document.getElementById('gap-analysis-section');
+      const gapList = document.getElementById('gap-tracks-list');
+      const missedReviewContainer = document.getElementById('missed-questions-review');
+      gapList.innerHTML = '';
+      missedReviewContainer.innerHTML = '';
+
+      if (missedQuestions.length === 0) {
+        gapSection.classList.add('hidden');
+      } else {
+        gapSection.classList.remove('hidden');
+        const errorsByTrack = {};
+        missedQuestions.forEach(({ question }) => {
+          if (!errorsByTrack[question.trackId]) {
+            errorsByTrack[question.trackId] = [];
+          }
+          errorsByTrack[question.trackId].push(question);
+        });
+
+        Object.entries(errorsByTrack).forEach(([trackId, qList]) => {
+          const track = AUDIO_TRACKS[trackId];
+          const playable = getTrackPlayableSrc(trackId);
+          const card = document.createElement('div');
+          card.className =
+            'p-4 rounded-xl border border-amber-300/80 dark:border-amber-700/60 bg-amber-50/50 dark:bg-amber-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          card.innerHTML = `
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-600 text-white">
+                  ${qList.length} ${qList.length === 1 ? 'erro' : 'erros'} neste tema
+                </span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  (${qList.map((x) => x.displayLabel).join(' • ')})
+                </span>
+              </div>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${track.shortTitle}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${track.chapters}</p>
+            </div>
+            <div class="shrink-0 flex items-center gap-2">
+              ${
+                playable.isUploaded
+                  ? `<button onclick="playTrackInMiniPlayer('${trackId}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                      Ouvir Faixa de Revisão
+                    </button>`
+                  : `<button onclick="playTrackInMiniPlayer('${trackId}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+                      Tentar Tocar (./audios)
+                    </button>
+                    <button onclick="openAudioLibraryModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                      Anexar MP3
+                    </button>`
+              }
+            </div>
+          `;
+          gapList.appendChild(card);
+        });
+
+        const letters = ['A', 'B', 'C', 'D'];
+        missedReviewContainer.innerHTML = `<h3 class="text-lg font-bold text-slate-900 dark:text-white pt-2">Revisão Detalhada das Questões Erradas</h3>`;
+        missedQuestions.forEach(({ question, userAnswerIndex }) => {
+          const track = AUDIO_TRACKS[question.trackId];
+          const item = document.createElement('div');
+          item.className = 'rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3';
+          item.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                ${question.displayLabel} • ${question.syllabus}
+              </span>
+              <button onclick="playTrackInMiniPlayer('${question.trackId}')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                <span>Ouvir ${track.shortTitle.split('—')[0].trim()}</span>
+              </button>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white whitespace-pre-line">${question.stem}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-rose-900 dark:text-rose-200">
+                <strong>Sua resposta:</strong> ${userAnswerIndex >= 0 ? `${letters[userAnswerIndex]}) ${question.options[userAnswerIndex]}` : 'Não respondida'}
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200">
+                <strong>Correta:</strong> ${letters[question.correctIndex]}) ${question.options[question.correctIndex]}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">${question.rationale}</p>
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Referência Oficial: <strong class="text-slate-700 dark:text-slate-200">${question.bookRef}</strong>
+            </div>
+          `;
+          missedReviewContainer.appendChild(item);
+        });
+      }
+
+      showView('view-results');
+    }
+
+    function retrySessionErrors() {
+      if (!lastFinishedSession) return;
+      const errIds = lastFinishedSession.queue.filter(
+        (id) => !lastFinishedSession.answers[id] || !lastFinishedSession.answers[id].isCorrect
+      );
+      if (errIds.length === 0) return;
+
+      appState.session = {
+        queue: shuffleArray(errIds),
+        currentIndex: 0,
+        answers: {},
+        selectedOption: null,
+        submitted: false,
+        elapsedSeconds: 0
+      };
+      saveActiveSession();
+      showView('view-quiz');
+      startSessionTimer();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 9. MINI-PLAYER GLOBAL & MODAL DA BIBLIOTECA DE ÁUDIOS
+    // =========================================================================
+    function playTrackInMiniPlayer(trackId) {
+      pauseInlineAudio();
+      const track = AUDIO_TRACKS[trackId];
+      const playable = getTrackPlayableSrc(trackId);
+      const miniPlayer = document.getElementById('persistent-mini-player');
+      const globalAudio = document.getElementById('global-audio-element');
+
+      document.getElementById('mini-player-title').textContent = track.shortTitle;
+      document.getElementById('mini-player-subtitle').textContent = track.chapters;
+
+      globalAudio.src = playable.src;
+      globalAudio.playbackRate = appState.globalSpeed;
+      miniPlayer.classList.remove('hidden');
+
+      globalAudio.play().catch(() => {});
+    }
+
+    function closeMiniPlayer() {
+      const globalAudio = document.getElementById('global-audio-element');
+      globalAudio.pause();
+      document.getElementById('persistent-mini-player').classList.add('hidden');
+    }
+
+    function cycleGlobalSpeed() {
+      const speeds = [1.0, 1.25, 1.5, 1.75];
+      const nextIdx = (speeds.indexOf(appState.globalSpeed) + 1) % speeds.length;
+      appState.globalSpeed = speeds[nextIdx];
+      const globalAudio = document.getElementById('global-audio-element');
+      globalAudio.playbackRate = appState.globalSpeed;
+      document.getElementById('global-speed-btn').textContent = `${appState.globalSpeed.toFixed(2).replace('.00', '.0')}x`;
+    }
+
+    function openAudioLibraryModal() {
+      renderAudioLibraryList();
+      document.getElementById('modal-audio-library').classList.remove('hidden');
+    }
+
+    function closeAudioLibraryModal() {
+      document.getElementById('modal-audio-library').classList.add('hidden');
+      if (appState.session && appState.session.submitted) {
+        const q = getCurrentQuestionObj();
+        renderFeedbackAndAudio(q, appState.session.selectedOption === q.correctIndex);
+      }
+    }
+
+    function renderAudioLibraryList() {
+      const listEl = document.getElementById('audio-library-list');
+      listEl.innerHTML = '';
+
+      Object.values(AUDIO_TRACKS).forEach((track) => {
+        const meta = storedTrackMeta[track.id];
+        const isLoaded = Boolean(meta);
+        const sizeMB = isLoaded ? (meta.size / (1024 * 1024)).toFixed(1) + ' MB' : '';
+
+        const row = document.createElement('div');
+        row.className =
+          'p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        row.innerHTML = `
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-bold text-slate-900 dark:text-white">${track.shortTitle}</span>
+              ${
+                isLoaded
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                      Áudio Carregado (${sizeMB})
+                    </span>`
+                  : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300">
+                      Aguardando Arquivo
+                    </span>`
+              }
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">${track.chapters}</p>
+            <p class="text-[11px] font-mono text-slate-400 truncate">
+              ${isLoaded ? `Arquivo salvo: ${meta.fileName}` : `Nome sugerido: ${track.fileName}`}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="playTrackInMiniPlayer('${track.id}')"
+              class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-xs font-bold transition"
+              title="Testar reprodução"
+            >
+              Ouvir
+            </button>
+
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              ${isLoaded ? 'Substituir' : 'Carregar MP3/WAV'}
+              <input type="file" accept="audio/*" class="hidden" onchange="handleLibraryFileUpload(event, '${track.id}')" />
+            </label>
+
+            ${
+              isLoaded
+                ? `<button
+                    type="button"
+                    onclick="removeLibraryAudio('${track.id}')"
+                    class="p-2 rounded-xl text-rose-600 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition"
+                    title="Remover áudio salvo"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>`
+                : ''
+            }
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    async function handleLibraryFileUpload(event, trackId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      await saveAudioFileToDB(trackId, file);
+      renderAudioLibraryList();
+    }
+
+    async function removeLibraryAudio(trackId) {
+      await deleteAudioFileFromDB(trackId);
+      renderAudioLibraryList();
+    }
+
+    // =========================================================================
+    // 10. MODAIS DE RESET GRANULAR E INFORMAÇÃO
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('modal-reset-history').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('modal-reset-history').classList.add('hidden');
+    }
+
+    function executeHistoryReset(scope) {
+      if (scope === 'ALL') {
+        appState.answeredIds.clear();
+        appState.missedIds.clear();
+        discardSavedSession();
+      } else {
+        const prefix = scope === 'SIM1' ? 'SIM1_' : 'SIM2_';
+        [...appState.answeredIds].forEach((id) => {
+          if (id.startsWith(prefix)) appState.answeredIds.delete(id);
+        });
+        [...appState.missedIds].forEach((id) => {
+          if (id.startsWith(prefix)) appState.missedIds.delete(id);
+        });
+      }
+      savePersistedStats();
+      updateHomeDashboard();
+      closeResetModal();
+    }
+
+    function openInfoDialog(title, msg) {
+      document.getElementById('modal-dialog-title').textContent = title;
+      document.getElementById('modal-dialog-msg').textContent = msg;
+      document.getElementById('modal-dialog').classList.remove('hidden');
+    }
+
+    function closeDialogModal() {
+      document.getElementById('modal-dialog').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      loadPersistedState();
+      await loadAllSavedAudioMetadata();
+      updateHomeDashboard();
+    });
+  </script>
+</body>
+</html>
